@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #09090b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background: #18181b;
+  color: #ffffff;
+}
+
+.gradient-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+
+.contact-input {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #ffffff;
+  padding: 0.85rem 1rem;
+  color: #09090b;
+  outline: none;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.contact-input::placeholder {
+  color: #a1a1aa;
+}
+
+.contact-input:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12);
+}
+
+.dark .contact-input {
+  border-color: rgba(24, 24, 27, 0.12);
+  background: #ffffff;
+  color: #09090b;
+}
+
+.dark .contact-input:focus {
+  border-color: #09090b;
+  box-shadow: 0 0 0 4px rgba(24, 24, 27, 0.1);
+}
