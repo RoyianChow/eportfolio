@@ -1,5 +1,6 @@
 "use client";
 
+import { CALENDLY_URL } from "@/data/portfolio";
 import Script from "next/script";
 import { useEffect } from "react";
 
@@ -17,7 +18,6 @@ declare global {
   }
 }
 
-const CALENDLY_URL = "https://calendly.com/rmanicorporate/new-meeting";
 const CALENDLY_SCRIPT =
   "https://assets.calendly.com/assets/external/widget.js";
 const CALENDLY_STYLES =

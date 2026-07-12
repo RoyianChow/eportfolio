@@ -23,6 +23,7 @@ export const navItems = [
   { label: "Enterprise", href: "#large-scale" },
   { label: "Solutions", href: "#solutions" },
   { label: "Projects", href: "#projects" },
+  { label: "About", href: "#about" },
   { label: "Proof", href: "#testimonials" },
   { label: "Contact", href: "#contact" },
 ];
@@ -203,7 +204,7 @@ export const testimonials = [
 export const CALENDLY_URL = "https://calendly.com/rmanicorporate/new-meeting";
 
 export const stats = [
-  { label: "Client feedback", value: "10+ 5-star reviews" },
+  { label: "Client feedback", value: "13 five-star reviews" },
   { label: "Projects shipped", value: "15+" },
   { label: "Delivery model", value: "Solo-led + agency partners" },
 ];

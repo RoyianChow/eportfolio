@@ -77,7 +77,7 @@ export function ManifestoSection() {
             Builder Manifesto
           </div>
 
-          <h2 className="text-3xl font-black tracking-tight md:text-5xl">
+          <h2 className="text-balance font-display text-3xl font-black tracking-tight md:text-5xl">
             Human-centered, agile, and pragmatic technology
           </h2>
 

@@ -89,10 +89,14 @@ export function ContactForm() {
         body: JSON.stringify(payload),
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        throw new Error(result.error ?? "Failed to send message.");
+        throw new Error(
+          typeof result.error === "string"
+            ? result.error
+            : "Failed to send message."
+        );
       }
 
       setStatus("success");
@@ -238,14 +242,19 @@ export function ContactForm() {
               name="message"
               required
               rows={6}
+              minLength={10}
               maxLength={1200}
+              aria-describedby="message-help"
               placeholder="Tell me what you want to build, the problem you’re solving, and what kind of support you need..."
               onChange={(event) => setMessageLength(event.target.value.length)}
               className={`${fieldControlClass} resize-none`}
             />
           </Field>
 
-          <div className="mt-2 flex items-center justify-between text-xs font-semibold text-zinc-200">
+          <div
+            id="message-help"
+            className="mt-2 flex items-center justify-between text-xs font-semibold text-zinc-200"
+          >
             <span>Minimum 10 characters</span>
             <span>{messageLength}/1200</span>
           </div>
@@ -271,6 +280,8 @@ export function ContactForm() {
 
         {status !== "idle" ? (
           <div
+            role="status"
+            aria-live="polite"
             className={`mt-4 flex items-start gap-3 rounded-2xl px-4 py-3 text-sm font-semibold ${
               status === "success"
                 ? "bg-emerald-500/15 text-emerald-200"

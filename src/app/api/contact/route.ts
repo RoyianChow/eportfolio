@@ -17,6 +17,38 @@ function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+// Best-effort per-instance rate limit (resets on cold start; good enough to
+// stop naive spam without an external store).
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
+const recentHits = new Map<string, number[]>();
+
+function isRateLimited(ip: string) {
+  const now = Date.now();
+  const hits = (recentHits.get(ip) ?? []).filter(
+    (time) => now - time < RATE_LIMIT_WINDOW_MS
+  );
+
+  if (hits.length >= RATE_LIMIT_MAX) {
+    recentHits.set(ip, hits);
+    return true;
+  }
+
+  hits.push(now);
+  recentHits.set(ip, hits);
+  return false;
+}
+
+const MAX_LENGTHS: Record<string, number> = {
+  name: 200,
+  email: 320,
+  subject: 300,
+  projectType: 100,
+  budget: 100,
+  timeline: 100,
+  message: 2000,
+};
+
 function escapeHtml(value: string) {
   return value
     .replaceAll("&", "&amp;")
@@ -28,7 +60,28 @@ function escapeHtml(value: string) {
 
 export async function POST(request: Request) {
   try {
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+      "unknown";
+
+    if (isRateLimited(ip)) {
+      return Response.json(
+        { error: "Too many messages. Please try again in a few minutes." },
+        { status: 429 }
+      );
+    }
+
     const body = (await request.json()) as ContactPayload;
+
+    for (const [field, max] of Object.entries(MAX_LENGTHS)) {
+      const value = body[field as keyof ContactPayload];
+      if (typeof value === "string" && value.length > max) {
+        return Response.json(
+          { error: "One of the fields is too long." },
+          { status: 400 }
+        );
+      }
+    }
 
     const name = body.name?.trim() ?? "";
     const email = body.email?.trim() ?? "";
@@ -66,8 +119,9 @@ export async function POST(request: Request) {
     }
 
     if (!process.env.RESEND_API_KEY) {
+      console.error("RESEND_API_KEY is missing.");
       return Response.json(
-        { error: "RESEND_API_KEY is missing." },
+        { error: "The contact form is not configured yet. Please email me directly." },
         { status: 500 }
       );
     }
@@ -88,7 +142,7 @@ export async function POST(request: Request) {
     const safeTimeline = escapeHtml(timeline);
     const safeMessage = escapeHtml(message).replaceAll("\n", "<br />");
 
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: fromEmail,
       to: [toEmail],
       replyTo: email,
@@ -131,10 +185,14 @@ ${message}
     });
 
     if (error) {
-      return Response.json({ error }, { status: 500 });
+      console.error("Resend error:", error);
+      return Response.json(
+        { error: "Failed to send the message. Please try again later." },
+        { status: 500 }
+      );
     }
 
-    return Response.json({ success: true, data });
+    return Response.json({ success: true });
   } catch {
     return Response.json(
       { error: "Something went wrong. Please try again." },

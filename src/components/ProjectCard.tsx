@@ -44,19 +44,20 @@ function ProjectButton({
 
   const activeClass =
     variant === "code"
-      ? "border border-zinc-300 text-zinc-900 hover:border-zinc-950"
-      : "bg-zinc-950 text-white hover:bg-zinc-800";
+      ? "border border-zinc-300 text-zinc-900 hover:border-zinc-950 dark:border-zinc-700 dark:text-zinc-100 dark:hover:border-white"
+      : "bg-zinc-950 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200";
 
   const disabledClass =
     variant === "code"
-      ? "cursor-not-allowed border border-zinc-200 text-zinc-400 opacity-60"
-      : "cursor-not-allowed bg-zinc-200 text-zinc-400 opacity-60";
+      ? "cursor-not-allowed border border-zinc-200 text-zinc-400 opacity-60 dark:border-zinc-800 dark:text-zinc-600"
+      : "cursor-not-allowed bg-zinc-200 text-zinc-400 opacity-60 dark:bg-zinc-800 dark:text-zinc-600";
 
   if (isDisabled) {
     return (
       <button
         type="button"
         disabled
+        aria-label={`${label} not available for this project`}
         className={`${baseClass} ${disabledClass}`}
         title={`${label} not available`}
       >
@@ -70,29 +71,35 @@ function ProjectButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${baseClass} ${activeClass}`}
+      className={`${baseClass} ${activeClass} group/button`}
     >
-      {label} {icon}
+      {label}{" "}
+      <span
+        aria-hidden="true"
+        className="transition-transform duration-200 group-hover/button:translate-x-0.5"
+      >
+        {icon}
+      </span>
     </a>
   );
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="group flex h-full flex-col rounded-[2rem] border border-zinc-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <article className="group flex h-full flex-col rounded-[2rem] border border-zinc-200 bg-white p-7 shadow-sm transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-zinc-950/40 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-white/40">
       <div className="mb-6 flex items-center justify-between">
-        <div className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-zinc-600">
+        <div className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
           {project.featured ? "Featured" : "Project"}
         </div>
 
-        <div className="h-3 w-3 rounded-full bg-emerald-500" />
+        <div className="h-3 w-3 rounded-full bg-emerald-500" aria-hidden="true" />
       </div>
 
-      <h3 className="text-2xl font-black tracking-tight text-zinc-950">
+      <h3 className="text-2xl font-black tracking-tight text-zinc-950 dark:text-white">
         {project.title}
       </h3>
 
-      <p className="mt-4 flex-1 leading-7 text-zinc-600">
+      <p className="mt-4 flex-1 leading-7 text-zinc-600 dark:text-zinc-400">
         {project.description}
       </p>
 
@@ -100,7 +107,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         {project.stack.map((item) => (
           <span
             key={item}
-            className="rounded-full border border-zinc-200 px-3 py-1 text-sm font-medium text-zinc-700"
+            className="rounded-full border border-zinc-200 px-3 py-1 text-sm font-medium text-zinc-700 dark:border-zinc-700 dark:text-zinc-300"
           >
             {item}
           </span>

@@ -1,17 +1,33 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #09090b;
 }
 
-html {
-  scroll-behavior: smooth;
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
@@ -19,13 +35,33 @@ body {
   color: #ffffff;
 }
 
+.dark ::selection {
+  background: #fafafa;
+  color: #09090b;
+}
+
+:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: #fafafa;
+}
+
 .gradient-grid {
   background-image:
     linear-gradient(to right, rgba(24, 24, 27, 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(24, 24, 27, 0.08) 1px, transparent 1px);
   background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 0%, #000 45%, transparent 80%);
 }
 
+.dark .gradient-grid {
+  background-image:
+    linear-gradient(to right, rgba(250, 250, 250, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 250, 250, 0.06) 1px, transparent 1px);
+}
 
 .contact-input {
   width: 100%;
@@ -48,15 +84,4 @@ body {
 .contact-input:focus {
   border-color: #ffffff;
   box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12);
-}
-
-.dark .contact-input {
-  border-color: rgba(24, 24, 27, 0.12);
-  background: #ffffff;
-  color: #09090b;
-}
-
-.dark .contact-input:focus {
-  border-color: #09090b;
-  box-shadow: 0 0 0 4px rgba(24, 24, 27, 0.1);
 }

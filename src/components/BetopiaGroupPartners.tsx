@@ -93,6 +93,8 @@ const betopiaCompanies: BetopiaCompany[] = [
   },
 ];
 
+// Each marquee row renders the list twice for a seamless loop; the second
+// copy is decorative only (hidden from AT and removed from tab order).
 const firstRow = [...betopiaCompanies, ...betopiaCompanies];
 
 const secondRow = [...betopiaCompanies]
@@ -115,7 +117,7 @@ export function BetopiaGroupPartners() {
             Betopia Group Partnership
           </div>
 
-          <h2 className="text-3xl font-black tracking-tight md:text-5xl">
+          <h2 className="text-balance font-display text-3xl font-black tracking-tight md:text-5xl">
             Building enterprise-level software with Betopia Group
           </h2>
 
@@ -180,7 +182,7 @@ export function BetopiaGroupPartners() {
                   <Icon className="h-5 w-5" />
                 </div>
 
-                <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">
+                <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">
                   {item.label}
                 </p>
 
@@ -206,6 +208,7 @@ export function BetopiaGroupPartners() {
             <CompanyLogoCard
               key={`top-${company.name}-${index}`}
               company={company}
+              decorative={index >= betopiaCompanies.length}
             />
           ))}
         </motion.div>
@@ -219,6 +222,7 @@ export function BetopiaGroupPartners() {
             <CompanyLogoCard
               key={`bottom-${company.name}-${index}`}
               company={company}
+              decorative={index >= betopiaCompanies.length}
             />
           ))}
         </motion.div>
@@ -227,7 +231,13 @@ export function BetopiaGroupPartners() {
   );
 }
 
-function CompanyLogoCard({ company }: { company: BetopiaCompany }) {
+function CompanyLogoCard({
+  company,
+  decorative = false,
+}: {
+  company: BetopiaCompany;
+  decorative?: boolean;
+}) {
   const isInternalAnchor = company.websiteUrl.startsWith("#");
 
   return (
@@ -235,7 +245,9 @@ function CompanyLogoCard({ company }: { company: BetopiaCompany }) {
       href={company.websiteUrl}
       target={isInternalAnchor ? undefined : "_blank"}
       rel={isInternalAnchor ? undefined : "noopener noreferrer"}
-      aria-label={`Visit ${company.name}`}
+      aria-label={decorative ? undefined : `Visit ${company.name}`}
+      aria-hidden={decorative || undefined}
+      tabIndex={decorative ? -1 : undefined}
       title={company.note ? `${company.name} — ${company.note}` : company.name}
       className="group flex h-28 min-w-[240px] items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] px-6 shadow-xl shadow-black/10 backdrop-blur transition hover:-translate-y-1 hover:border-white/30 hover:bg-white/[0.1]"
     >

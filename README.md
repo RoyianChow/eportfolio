@@ -1,53 +1,48 @@
-# Royian E-Portfolio — Next.js
+# Royian Chowdhury — Portfolio
 
-A clean, open-source ePortfolio built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and Lucide icons.
+Personal portfolio and studio site built with the Next.js App Router, TypeScript, Tailwind CSS v4, Framer Motion, next-themes (light/dark), and Lucide icons. The contact form delivers email through Resend.
 
 ## Sections
 
-- Hero
-- About
-- Featured Projects
-- Skills
-- Experience
-- Contact
-- Resume button
+- Hero (delivery model + stats)
+- Builder Manifesto
+- Betopia Group / Enterprise partnership
+- Solutions (what I deliver)
+- Operating System (process)
+- Projects
+- About (skills & experience)
+- Testimonials
+- Contact (Resend-powered form) + resume download
 
 ## Getting Started
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Then open:
+Then open http://localhost:3000.
 
-```bash
-http://localhost:3000
-```
+## Environment
+
+Copy `.env.example` to `.env.local` and fill in the values:
+
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Required for the contact form to send email |
+| `RESEND_FROM_EMAIL` | Optional verified sender address |
+| `CONTACT_TO_EMAIL` | Optional inbox for inquiries |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL for SEO metadata/sitemap |
 
 ## Customize
 
-Edit your content in:
-
-```bash
-src/data/portfolio.ts
-```
-
-Main page:
-
-```bash
-src/app/page.tsx
-```
-
-Global styles:
-
-```bash
-src/app/globals.css
-```
+- Content (profile, projects, skills, experience, testimonials): `src/data/portfolio.ts`
+- Main page: `src/app/page.tsx`
+- Global styles & theme: `src/app/globals.css`
 
 ## Deploy
 
-Push this project to GitHub, then import it into Vercel.
+Push to GitHub and import into Vercel. Set the environment variables above in the Vercel project settings.
 
 ## License
 
