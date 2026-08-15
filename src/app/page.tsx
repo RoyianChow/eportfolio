@@ -1,381 +1,311 @@
-"use client";
-
-import { ManifestoSection } from "@/components/ManifestoSection";
-import { BetopiaGroupPartners } from "@/components/BetopiaGroupPartners";
-import { CalendlyPopupWidget } from "@/components/CalendlyPopupWidget";
 import { ContactForm } from "@/components/ContactForm";
-import { ExperienceItem } from "@/components/ExperienceItem";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ProjectCard } from "@/components/ProjectCard";
+import { ReviewWall } from "@/components/ReviewWall";
 import { SectionHeader } from "@/components/SectionHeader";
-import { SkillCard } from "@/components/SkillCard";
-import { TestimonialCard } from "@/components/TestimonialCards";
 import {
-  CALENDLY_URL,
-  deliverySystems,
+  capabilities,
+  clientNames,
+  education,
   experience,
-  processSteps,
   profile,
   projects,
-  skills,
-  stats,
-  testimonials,
+  proofStats,
+  reviews,
+  skillGroups,
 } from "@/data/portfolio";
-import { MotionConfig, motion } from "framer-motion";
 import {
+  ArrowDown,
   ArrowRight,
-  CalendarDays,
+  ArrowUpRight,
   CheckCircle2,
+  Code2,
   Download,
+  GraduationCap,
   Mail,
   MapPin,
-  Network,
+  MessageSquareQuote,
+  MonitorSmartphone,
   Sparkles,
-  Star,
 } from "lucide-react";
 
 export default function Home() {
+  const checklickReview = reviews.find((review) => review.company === "Checklick") ?? reviews[0];
+
   return (
-    <MotionConfig reducedMotion="user">
-      <main
-        id="home"
-        className="min-h-screen bg-white text-zinc-950 dark:bg-zinc-950 dark:text-zinc-50"
-      >
-        <Navbar />
-        <CalendlyPopupWidget />
+    <>
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <Navbar />
 
-        {/* Hero */}
-        <section className="relative isolate overflow-hidden px-6 py-24 md:py-32">
-          <div className="gradient-grid absolute inset-0 -z-20 opacity-60" />
-          <div className="absolute left-1/2 top-0 -z-10 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-zinc-200 blur-3xl dark:bg-zinc-800/60" />
-          <div className="absolute right-0 top-40 -z-10 h-72 w-72 rounded-full bg-zinc-100 blur-3xl dark:bg-zinc-900" />
+      <main id="main-content">
+        <section id="home" className="hero-section scroll-mt-24">
+          <div className="hero-grid" aria-hidden="true" />
+          <div className="hero-glow hero-glow--one" aria-hidden="true" />
+          <div className="hero-glow hero-glow--two" aria-hidden="true" />
 
-          <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
-            >
-              <div className="mb-6 inline-flex items-center rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-bold text-zinc-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-                <Sparkles className="mr-2 h-4 w-4" aria-hidden="true" />
-                Independent software studio for enterprise delivery
+          <div className="shell relative grid items-center gap-14 pb-16 pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24 lg:pt-28">
+            <div>
+              <div className="hero-kicker">
+                <span className="availability-dot" aria-hidden="true" />
+                Frontend Developer · {profile.location}
               </div>
 
-              <h1 className="max-w-5xl text-balance font-display text-5xl font-black tracking-tight md:text-7xl">
-                I help businesses build software, automation, and AI systems
-                that actually move revenue.
+              <h1 className="hero-title">
+                I build interfaces people <span>understand</span> — and products they enjoy using.
               </h1>
 
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-                I operate as a sole proprietorship and partner with
-                international software agencies to deliver enterprise-level
-                software solutions: websites, AI communication systems, lead
-                capture infrastructure, sales automation, dashboards, and
-                operational backends.
+              <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300">
+                {profile.intro}
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href="#solutions"
-                  className="inline-flex items-center justify-center rounded-full bg-zinc-950 px-6 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
-                >
-                  What I Deliver
-                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <a href="#work" className="button button--lime">
+                  Explore selected work <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </a>
-
-                <a
-                  href={CALENDLY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-full border border-zinc-300 bg-white px-6 py-3 font-bold text-zinc-950 transition hover:-translate-y-0.5 hover:border-zinc-950 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white dark:hover:border-white"
-                >
-                  Book a Call
-                  <CalendarDays className="ml-2 h-4 w-4" aria-hidden="true" />
-                </a>
-
-                <a
-                  href="#contact"
-                  className="inline-flex items-center justify-center rounded-full border border-zinc-300 bg-white px-6 py-3 font-bold text-zinc-950 transition hover:-translate-y-0.5 hover:border-zinc-950 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white dark:hover:border-white"
-                >
-                  Start a Project
-                  <Mail className="ml-2 h-4 w-4" aria-hidden="true" />
+                <a href="#reviews" className="button button--ghost-light">
+                  Read client reviews <MessageSquareQuote className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4 text-sm font-medium text-zinc-500 dark:text-zinc-400">
+              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-slate-400">
+                <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hero-text-link">
+                  <Code2 className="h-4 w-4" aria-hidden="true" /> GitHub
+                </a>
+                <a href={profile.resume} download className="hero-text-link">
+                  <Download className="h-4 w-4" aria-hidden="true" /> Download résumé
+                </a>
                 <span className="inline-flex items-center gap-2">
-                  <MapPin className="h-4 w-4" aria-hidden="true" />
-                  {profile.location}
-                </span>
-
-                <span className="inline-flex items-center gap-2">
-                  <Network className="h-4 w-4" aria-hidden="true" />
-                  International software agency partnerships
-                </span>
-
-                <span className="inline-flex items-center gap-2">
-                  <Star
-                    className="h-4 w-4 fill-zinc-950 text-zinc-950 dark:fill-white dark:text-white"
-                    aria-hidden="true"
-                  />
-                  5-star client feedback
+                  <MapPin className="h-4 w-4" aria-hidden="true" /> Toronto, Ontario
                 </span>
               </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.55, delay: 0.1 }}
-              className="rounded-[2.5rem] border border-zinc-200 bg-white/80 p-4 shadow-2xl backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/60"
-            >
-              <div className="rounded-[2rem] bg-zinc-950 p-7 text-white dark:bg-white dark:text-zinc-950">
-                <p className="text-sm font-bold uppercase tracking-[0.2em] text-zinc-400 dark:text-zinc-500">
-                  Delivery Model
-                </p>
-
-                <h2 className="mt-4 font-display text-3xl font-black tracking-tight">
-                  Solo-led strategy. Agency-backed execution.
-                </h2>
-
-                <p className="mt-4 leading-7 text-zinc-300 dark:text-zinc-600">
-                  You get the accountability and direct communication of a
-                  founder-led studio, with the ability to scale through trusted
-                  international software partners when the project needs more
-                  engineering capacity.
-                </p>
-
-                <div className="mt-8 grid gap-4">
-                  {stats.map((stat) => (
-                    <div
-                      key={stat.label}
-                      className="rounded-2xl bg-white/10 p-4 dark:bg-zinc-950/[0.06]"
-                    >
-                      <p className="text-xs font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
-                        {stat.label}
-                      </p>
-                      <p className="mt-1 text-2xl font-black text-white dark:text-zinc-950">
-                        {stat.value}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Manifesto */}
-        <ManifestoSection />
-
-        {/* Betopia Group / Enterprise Partnership */}
-        <BetopiaGroupPartners />
-
-        {/* Solutions */}
-        <section id="solutions" className="px-6 py-20">
-          <SectionHeader
-            eyebrow="What I Deliver"
-            title="Enterprise software, automation, and growth infrastructure"
-            description="Beyond websites, I help businesses design and build the systems that capture demand, communicate with clients, automate operations, and turn attention into measurable revenue."
-          />
-
-          <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {deliverySystems.map((item, index) => (
-              <motion.article
-                key={item.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.45, delay: index * 0.04 }}
-                className="group flex h-full flex-col rounded-[2rem] border border-zinc-200 bg-white p-7 shadow-sm transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-zinc-950/40 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-white/40"
-              >
-                <div className="mb-8 flex items-center justify-between">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-950 text-lg font-black text-white dark:bg-white dark:text-zinc-950">
-                    {item.icon}
-                  </span>
-
-                  <CheckCircle2
-                    className="h-5 w-5 text-zinc-300 transition group-hover:text-zinc-950 dark:text-zinc-600 dark:group-hover:text-white"
-                    aria-hidden="true"
-                  />
-                </div>
-
-                <h3 className="text-2xl font-black tracking-tight text-zinc-950 dark:text-white">
-                  {item.title}
-                </h3>
-
-                <p className="mt-4 flex-1 leading-7 text-zinc-600 dark:text-zinc-400">
-                  {item.description}
-                </p>
-              </motion.article>
-            ))}
-          </div>
-        </section>
-
-        {/* Operating System */}
-        <section className="bg-zinc-50 px-6 py-20 dark:bg-zinc-900/50">
-          <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-            <div>
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
-                Operating System
-              </p>
-
-              <h2 className="mt-4 text-balance font-display text-3xl font-black tracking-tight md:text-5xl">
-                Agile enough to move fast. Pragmatic enough to ship what
-                matters.
-              </h2>
-
-              <p className="mt-5 leading-8 text-zinc-600 dark:text-zinc-400">
-                The goal is not to over-engineer. The goal is to understand the
-                business, identify the bottleneck, build the right system, and
-                improve it through real feedback. Strategy, design, engineering,
-                automation, and launch support stay connected from day one.
-              </p>
             </div>
 
-            <div className="rounded-[2rem] border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="grid gap-3">
-                {processSteps.map((step, index) => (
-                  <div
-                    key={step}
-                    className="flex gap-4 rounded-2xl border border-zinc-100 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950/60"
-                  >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-950 text-sm font-black text-white dark:bg-white dark:text-zinc-950">
-                      {index + 1}
-                    </span>
+            <div className="hero-workbench" aria-label="Frontend development profile card">
+              <div className="workbench-topbar">
+                <div className="flex gap-1.5" aria-hidden="true"><span /><span /><span /></div>
+                <p>portfolio.tsx</p>
+                <span className="workbench-status">production</span>
+              </div>
 
-                    <p className="font-semibold leading-7 text-zinc-700 dark:text-zinc-300">
-                      {step}
-                    </p>
+              <div className="code-panel" aria-label="Code showing Royian's frontend priorities">
+                <p><span className="code-line">01</span><span className="code-purple">const</span> frontend = {'{'}</p>
+                <p><span className="code-line">02</span>&nbsp;&nbsp;usability: <span className="code-lime">&quot;clear&quot;</span>,</p>
+                <p><span className="code-line">03</span>&nbsp;&nbsp;responsive: <span className="code-purple">true</span>,</p>
+                <p><span className="code-line">04</span>&nbsp;&nbsp;accessibility: <span className="code-lime">&quot;built in&quot;</span>,</p>
+                <p><span className="code-line">05</span>&nbsp;&nbsp;details: <span className="code-lime">&quot;intentional&quot;</span>,</p>
+                <p><span className="code-line">06</span>{'}'};</p>
+              </div>
+
+              <div className="workbench-preview">
+                <div className="preview-sidebar" aria-hidden="true">
+                  <span className="active" /><span /><span /><span />
+                </div>
+                <div className="preview-content">
+                  <div className="flex items-center justify-between gap-3">
+                    <div><p className="preview-label">Frontend quality</p><h2>Built for real use.</h2></div>
+                    <div className="preview-score">A11Y</div>
                   </div>
-                ))}
+                  <div className="preview-bars" aria-hidden="true"><span /><span /><span /></div>
+                  <div className="preview-cards" aria-hidden="true"><span /><span /><span /></div>
+                </div>
+              </div>
+
+              <div className="workbench-footer">
+                <span><Code2 className="h-4 w-4" aria-hidden="true" /> React · Next.js · Angular</span>
+                <span><CheckCircle2 className="h-4 w-4" aria-hidden="true" /> UI shipped</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="shell relative pb-8">
+            <div className="client-rail">
+              <p>Frontend work across</p>
+              <div>
+                {clientNames.map((client) => <span key={client}>{client}</span>)}
               </div>
             </div>
           </div>
         </section>
 
-        {/* Projects */}
-        <section id="projects" className="px-6 py-20">
-          <SectionHeader
-            eyebrow="Selected Work"
-            title="Projects that show practical software delivery"
-            description="A mix of web platforms, learning systems, dashboards, cloud applications, AI workflows, and production-ready interfaces."
-          />
-
-          <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.45, delay: index * 0.05 }}
-              >
-                <ProjectCard project={project} />
-              </motion.div>
+        <section className="proof-strip" aria-label="Portfolio proof">
+          <div className="shell grid gap-px overflow-hidden rounded-2xl bg-slate-200 sm:grid-cols-3">
+            {proofStats.map((stat) => (
+              <div key={stat.label} className="proof-stat">
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </div>
             ))}
           </div>
         </section>
 
-        {/* About: Skills & Experience */}
-        <section id="about" className="bg-zinc-50 px-6 py-20 dark:bg-zinc-900/50">
-          <SectionHeader
-            eyebrow="About"
-            title="The skills and experience behind the delivery"
-            description={profile.about}
-          />
+        <section id="work" className="section scroll-mt-20">
+          <div className="shell">
+            <SectionHeader
+              eyebrow="Selected work"
+              title="Frontend work shaped around the product — not the template."
+              description="Case studies across analytics, education, SaaS, public service, AI-supported design, and e-commerce. Each one demanded a different interface, workflow, and definition of clarity."
+            />
 
-          <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {skills.map((skill, index) => (
-              <motion.div
-                key={skill.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.45, delay: index * 0.04 }}
-              >
-                <SkillCard skill={skill} />
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="mx-auto mt-10 grid max-w-7xl gap-5 lg:grid-cols-2">
-            {experience.map((item, index) => (
-              <motion.div
-                key={`${item.role}-${item.company}`}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.45, delay: index * 0.05 }}
-              >
-                <ExperienceItem item={item} />
-              </motion.div>
-            ))}
+            <div className="project-grid">
+              {projects.map((project, index) => (
+                <ProjectCard key={project.id} project={project} featured={index < 2} />
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Testimonials */}
-        <section id="testimonials" className="px-6 py-20">
-          <SectionHeader
-            eyebrow="Proof"
-            title="5-star feedback from real delivery work"
-            description="Client and partner feedback from projects across education, SaaS, e-commerce, analytics, AI, cloud, and product development."
-          />
-
-          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
-            {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={`${testimonial.company}-${index}`}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.45, delay: index * 0.04 }}
-              >
-                <TestimonialCard testimonial={testimonial} />
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        {/* Contact */}
-        <section id="contact" className="px-6 py-20">
-          <div className="mx-auto grid max-w-7xl gap-8 rounded-[2.5rem] bg-zinc-950 p-8 text-white shadow-2xl md:p-12 lg:grid-cols-[0.85fr_1.15fr] lg:p-14 dark:border dark:border-zinc-800 dark:bg-zinc-900/80">
+        <section className="quote-break">
+          <div className="shell grid items-end gap-8 lg:grid-cols-[0.75fr_1.25fr]">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-zinc-400">
-                Start a Project
-              </p>
+              <MessageSquareQuote className="h-10 w-10 text-[var(--lime)]" aria-hidden="true" />
+              <p className="eyebrow mt-6 text-slate-400">From a React product engagement</p>
+              <p className="mt-3 text-sm text-slate-400">{checklickReview.project}</p>
+            </div>
+            <figure>
+              <blockquote className="text-balance text-2xl font-semibold leading-[1.4] tracking-[-0.03em] text-white md:text-4xl">
+                “{checklickReview.quote}”
+              </blockquote>
+              <figcaption className="mt-6 text-sm text-slate-400">
+                <strong className="text-white">{checklickReview.reviewer}</strong> · {checklickReview.reviewerRole}, {checklickReview.company}
+              </figcaption>
+            </figure>
+          </div>
+        </section>
 
-              <h2 className="mt-4 text-balance font-display text-3xl font-black tracking-tight md:text-5xl">
-                Need a website, AI system, automation backend, or enterprise
-                software solution?
+        <section className="section section--ink">
+          <div className="shell">
+            <SectionHeader
+              eyebrow="Frontend strengths"
+              title="The work behind a polished interface."
+              description="Professional frontend development is more than making screens look good. It connects interaction, accessibility, responsiveness, maintainability, performance, and real product behavior."
+              light
+            />
+
+            <div className="capability-grid">
+              {capabilities.map((capability) => (
+                <article key={capability.number} className="capability-card">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="capability-number">{capability.number}</span>
+                    <ArrowUpRight className="h-5 w-5 text-slate-600" aria-hidden="true" />
+                  </div>
+                  <h3>{capability.title}</h3>
+                  <p>{capability.description}</p>
+                  <div>{capability.proof}</div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" className="section scroll-mt-20">
+          <div className="shell">
+            <SectionHeader
+              eyebrow="Experience"
+              title="A track record across products, platforms, and public services."
+              description="Frontend contributions delivered inside real client constraints — from React redesigns and Angular forms to learning journeys and high-density data views."
+            />
+
+            <div className="experience-list">
+              {experience.map((item, index) => (
+                <article key={`${item.company}-${item.date}`} className="experience-row">
+                  <span className="experience-number">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <p className="eyebrow text-[var(--accent-strong)]">{item.role}</p>
+                    <h3>{item.company}</h3>
+                  </div>
+                  <p className="experience-focus">{item.focus}</p>
+                  <p className="experience-date">{item.date}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="reviews" className="section review-section scroll-mt-20">
+          <div className="shell">
+            <SectionHeader
+              eyebrow="Client reviews"
+              title="Professionalism is part of the deliverable."
+              description="Thirteen five-star reviews from eight organizations — each connected to its original project feedback for verification."
+            />
+
+            <ReviewWall />
+          </div>
+        </section>
+
+        <section id="skills" className="section scroll-mt-20">
+          <div className="shell">
+            <SectionHeader
+              eyebrow="Technical toolkit"
+              title="Frontend depth, with the integration fluency to ship complete features."
+              description="The strongest interfaces are built with an understanding of the systems behind them. My primary focus stays on frontend quality while backend and cloud knowledge keep collaboration practical."
+            />
+
+            <div className="skills-grid">
+              {skillGroups.map((group, index) => (
+                <article key={group.title} className="skill-group">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{group.title}</h3>
+                  <ul>
+                    {group.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="section about-section scroll-mt-20">
+          <div className="shell grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="about-copy">
+              <p className="eyebrow text-[var(--lime)]">About Royian</p>
+              <h2 className="mt-6 text-balance text-4xl font-extrabold leading-[1.08] tracking-[-0.05em] text-white md:text-6xl">
+                Clear thinking, careful UI, dependable delivery.
               </h2>
+              <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-300">{profile.about}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <span className="about-pill"><MapPin className="h-4 w-4" aria-hidden="true" /> {profile.location}</span>
+                <span className="about-pill"><MonitorSmartphone className="h-4 w-4" aria-hidden="true" /> Frontend-first</span>
+                <span className="about-pill"><Sparkles className="h-4 w-4" aria-hidden="true" /> Product-minded</span>
+              </div>
+            </div>
 
-              <p className="mt-5 max-w-2xl leading-7 text-zinc-300">
-                Send a message directly from this page. I can help scope the
-                project, identify the fastest path to launch, and bring in
-                agency partners when the build requires larger engineering
-                capacity.
+            <article className="education-card">
+              <div className="education-icon"><GraduationCap className="h-6 w-6" aria-hidden="true" /></div>
+              <p className="eyebrow text-slate-500">Education</p>
+              <h3>{education.credential}</h3>
+              <p className="mt-3 font-semibold text-slate-700">{education.school}</p>
+              <p className="mt-1 text-sm text-slate-500">{education.location}</p>
+              <div className="mt-8 border-t border-slate-200 pt-5">
+                <p className="text-sm font-bold text-slate-950">{education.date}</p>
+                <p className="mt-1 text-sm text-slate-500">{education.note}</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section scroll-mt-20">
+          <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+            <div>
+              <p className="eyebrow text-[var(--lime)]">Get in touch</p>
+              <h2 className="mt-6 text-balance text-4xl font-extrabold leading-[1.08] tracking-[-0.05em] text-white md:text-6xl">
+                Let’s build a frontend people trust.
+              </h2>
+              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
+                For frontend roles, product work, or a collaboration, send a note. I’m always glad to hear what you’re building and where the interface needs to go next.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-                <a
-                  href={CALENDLY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-zinc-950"
-                >
-                  Book Call
-                  <CalendarDays className="ml-2 h-4 w-4" aria-hidden="true" />
+              <div className="mt-9 grid gap-4">
+                <a href={`mailto:${profile.email}`} className="contact-direct-link">
+                  <span><Mail className="h-5 w-5" aria-hidden="true" /></span>
+                  <div><small>Email</small><strong>{profile.email}</strong></div>
+                  <ArrowUpRight className="ml-auto h-5 w-5" aria-hidden="true" />
                 </a>
-
-                <a
-                  href={profile.resume}
-                  download
-                  className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:bg-white hover:text-zinc-950"
-                >
-                  Download Resume
-                  <Download className="ml-2 h-4 w-4" aria-hidden="true" />
+                <a href={profile.resume} download className="contact-direct-link">
+                  <span><Download className="h-5 w-5" aria-hidden="true" /></span>
+                  <div><small>Résumé</small><strong>Download PDF</strong></div>
+                  <ArrowRight className="ml-auto h-5 w-5" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -383,9 +313,9 @@ export default function Home() {
             <ContactForm />
           </div>
         </section>
-
-        <Footer />
       </main>
-    </MotionConfig>
+
+      <Footer />
+    </>
   );
 }

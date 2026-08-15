@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
 import { profile } from "@/data/portfolio";
 import "./globals.css";
 
@@ -16,51 +15,59 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? profile.website;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Royian Chowdhury | Full-Stack Developer & AI Builder",
-    template: "%s | Royian Chowdhury",
+    default: "Royian H. Chowdhury | Frontend Developer",
+    template: "%s | Royian H. Chowdhury",
   },
   description:
-    "Toronto-based full-stack developer building production web apps, AI systems, automation backends, and enterprise software — solo-led strategy with agency-backed execution.",
+    "Toronto frontend developer building accessible, responsive web applications, dashboards, learning platforms, and product interfaces with React, Next.js, and Angular.",
   keywords: [
-    "Royian Chowdhury",
-    "full-stack developer",
-    "Toronto developer",
+    "Royian H. Chowdhury",
+    "frontend developer Toronto",
+    "React developer",
     "Next.js developer",
-    "AI automation",
-    "enterprise software",
-    "web development",
-    "SaaS development",
+    "Angular developer",
+    "TypeScript developer",
+    "accessible web development",
+    "responsive web design",
+    "frontend portfolio",
   ],
-  authors: [{ name: profile.name, url: profile.github }],
+  authors: [{ name: profile.name, url: profile.website }],
   creator: profile.name,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Royian Chowdhury",
-    title: "Royian Chowdhury | Full-Stack Developer & AI Builder",
+    siteName: `${profile.name} — Frontend Developer`,
+    title: "Royian H. Chowdhury | Frontend Developer",
     description:
-      "Production web apps, AI systems, automation backends, and enterprise software. Solo-led strategy, agency-backed execution.",
+      "Accessible, responsive, thoughtfully engineered web experiences — with selected work and 13 verified five-star client reviews.",
     locale: "en_CA",
+    images: [
+      {
+        url: "/og.png",
+        width: 1731,
+        height: 909,
+        alt: "Royian H. Chowdhury — Frontend Developer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Royian Chowdhury | Full-Stack Developer & AI Builder",
+    title: "Royian H. Chowdhury | Frontend Developer",
     description:
-      "Production web apps, AI systems, automation backends, and enterprise software.",
+      "Accessible, responsive, thoughtfully engineered web experiences.",
+    images: ["/og.png"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
-  ],
+  themeColor: "#0b1020",
+  colorScheme: "light",
 };
 
 const personJsonLd = {
@@ -74,30 +81,25 @@ const personJsonLd = {
   address: {
     "@type": "PostalAddress",
     addressLocality: "Toronto",
+    addressRegion: "ON",
     addressCountry: "CA",
   },
+  knowsAbout: [
+    "Frontend development",
+    "React",
+    "Next.js",
+    "Angular",
+    "TypeScript",
+    "Web accessibility",
+    "Responsive design",
+  ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable}`}
-      suppressHydrationWarning
-    >
-      <body className="font-sans">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <body>
+        {children}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

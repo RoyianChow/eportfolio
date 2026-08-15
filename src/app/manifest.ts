@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Royian Chowdhury | Full-Stack Developer & AI Builder",
-    short_name: "Royian C.",
+    name: "Royian H. Chowdhury | Frontend Developer",
+    short_name: "Royian H.",
     description:
-      "Toronto-based full-stack developer building production web apps, AI systems, automation backends, and enterprise software.",
+      "Toronto frontend developer building accessible, responsive web applications and product interfaces.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#09090b",
+    background_color: "#f5f4ef",
+    theme_color: "#0b1020",
     icons: [
       {
         src: "/icon.svg",

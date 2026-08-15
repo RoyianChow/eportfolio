@@ -1,49 +1,21 @@
-# Royian Chowdhury — Portfolio
+# Royian H. Chowdhury — Frontend Developer Portfolio
 
-Personal portfolio and studio site built with the Next.js App Router, TypeScript, Tailwind CSS v4, Framer Motion, next-themes (light/dark), and Lucide icons. The contact form delivers email through Resend.
+A frontend-focused professional portfolio built with Next.js, TypeScript, Tailwind CSS, and React. It presents selected case studies, client experience, frontend capabilities, education, and 13 verified project reviews.
 
-## Sections
-
-- Hero (delivery model + stats)
-- Builder Manifesto
-- Betopia Group / Enterprise partnership
-- Solutions (what I deliver)
-- Operating System (process)
-- Projects
-- About (skills & experience)
-- Testimonials
-- Contact (Resend-powered form) + resume download
-
-## Getting Started
+## Local development
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Then open http://localhost:3000.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Environment
+## Production checks
 
-Copy `.env.example` to `.env.local` and fill in the values:
+```bash
+pnpm lint
+pnpm build
+```
 
-| Variable | Purpose |
-| --- | --- |
-| `RESEND_API_KEY` | Required for the contact form to send email |
-| `RESEND_FROM_EMAIL` | Optional verified sender address |
-| `CONTACT_TO_EMAIL` | Optional inbox for inquiries |
-| `NEXT_PUBLIC_SITE_URL` | Canonical URL for SEO metadata/sitemap |
-
-## Customize
-
-- Content (profile, projects, skills, experience, testimonials): `src/data/portfolio.ts`
-- Main page: `src/app/page.tsx`
-- Global styles & theme: `src/app/globals.css`
-
-## Deploy
-
-Push to GitHub and import into Vercel. Set the environment variables above in the Vercel project settings.
-
-## License
-
-MIT
+The contact form uses Resend when `RESEND_API_KEY` is configured. Set `CONTACT_TO_EMAIL` and `RESEND_FROM_EMAIL` to override the defaults.

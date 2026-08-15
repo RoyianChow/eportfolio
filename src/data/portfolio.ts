@@ -1,393 +1,414 @@
-import {
-  Brain,
-  Cloud,
-  Code2,
-  Database,
-  GraduationCap,
-  Server,
-} from "lucide-react";
 export const profile = {
-  name: "Royian Chowdhury",
-  role: "Full-Stack Developer & AI Builder",
-  location: "Toronto, Canada",
+  name: "Royian H. Chowdhury",
+  shortName: "Royian Chowdhury",
+  role: "Frontend Developer",
+  location: "Toronto, ON",
   email: "royian.chowdhury27@gmail.com",
   github: "https://github.com/RoyianChow",
-  resume: "/resume.pdf",
-  headline:
-    "I build production-ready web apps, AI tools, and cloud-powered systems with clean UI, scalable backends, and practical automation.",
+  website: "https://royianportfolio.vercel.app/",
+  resume: "/royian-chowdhury-frontend-resume.pdf",
+  headline: "I build interfaces people understand — and products they enjoy using.",
+  intro:
+    "Frontend developer focused on accessible, responsive web applications, data-rich dashboards, learning platforms, and e-commerce experiences with React, Next.js, and Angular.",
   about:
-    "I specialize in building modern full-stack applications using Next.js, React, TypeScript, Prisma, PostgreSQL, AWS, and AI/ML tools. My work focuses on polished user experiences, secure backend logic, and real-world products that can be deployed and used.",
+    "I turn complex product requirements into clear, maintainable interfaces. My frontend work spans public-service forms, SaaS products, learning platforms, analytics dashboards, and e-commerce — always with close attention to usability, accessibility, responsive behavior, and the details that make a product feel finished.",
 };
+
 export const navItems = [
-  { label: "Manifesto", href: "#manifesto" },
-  { label: "Enterprise", href: "#large-scale" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Projects", href: "#projects" },
+  { label: "Work", href: "#work" },
+  { label: "Experience", href: "#experience" },
+  { label: "Reviews", href: "#reviews" },
+  { label: "Skills", href: "#skills" },
   { label: "About", href: "#about" },
-  { label: "Proof", href: "#testimonials" },
   { label: "Contact", href: "#contact" },
 ];
-export const testimonials = [
+
+export const proofStats = [
+  { value: "13", label: "verified 5-star reviews" },
+  { value: "8", label: "client organizations" },
+  { value: "7", label: "frontend-focused engagements" },
+];
+
+export const clientNames = [
+  "MCCSS",
+  "Checklick",
+  "NBA Cap Tracker",
+  "Natural Health Academy",
+  "DesignBot",
+  "Motivators.io",
+  "Part Shops Canada",
+];
+
+export const capabilities = [
   {
-    company: "Happy Nutrition / Natural Health Academy",
-    websiteUrl: "https://healthacademy.ca/",
-    reviewer: "Olga Grass",
-    reviewerRole: "CNP",
-    averageRating: 5,
-    reviews: [
-      {
-        date: "May 14, 2026",
-        project:
-          "AI-Powered Educational Content Development and AI Agent Improvement",
-        testimonialUrl: "https://levelup.riipen.com/feedback_recipients/DOpRrXPL",
-        quote:
-          "As usual, Royian is great to work with. Knowledgeable, creative and a great team leader.",
-      },
-      {
-        date: "March 17, 2026",
-        project: "Health Academy Website Enhancement",
-        testimonialUrl: "https://levelup.riipen.com/feedback_recipients/3LWWwRRL",
-        quote:
-          "Royian is very organized, knowledgeable, and a great team leader!",
-      },
-      {
-        date: "November 8, 2024",
-        project:
-          "Develop Website on WordPress or other platform",
-        testimonialUrl: "https://levelup.riipen.com/feedback_recipients/rV0moeOl",
-        quote:
-          "Royian did a great work on developing an online learning platform. He was easy to talk to, took the time to understand the requirements, followed the instructions, and provided valuable feedback on how to improve the project.",
-      }
-    ],
-  },
-  
-  {
-    company: "Motivators.io",
-    websiteUrl: "https://www.motivators.io/",
-    reviewer: "Chris Mulhall",
-    reviewerRole: "Founder and CEO",
-    averageRating: 5,
-    reviews: [
-      {
-        date: "April 2, 2024",
-        project: "Data Analysis and Visualization",
-        testimonialUrl: "https://levelup.riipen.com/feedback_recipients/pORpPBLq",
-        quote:
-          "This is our 2nd project in partnership with Royian. He's been an excellent partner and developer. On our most recent project, Royian also took on a technical leader role where he organized the work and technical project plan for other students. He's demonstrated an eagerness to learn new skills and experiences related to AI, chatbots, dashboards, access and permissions, and front and back-end integration. I'd highly recommend Royian to others.",
-      },
-      {
-        date: "December 24, 2023",
-        project: "Webshop Creation and Integration",
-        testimonialUrl: "https://levelup.riipen.com/feedback_recipients/kVaDDWL5",
-        quote:
-          "Royian is an outstanding partner; demonstrated in his technical and business acumen. He was willing to challenge the status quo to ensure that the software development and UI/UX were of the highest quality. He was very responsive and collaborative throughout the project. I'd highly recommend him to other Riipen employers.",
-      },
-    ],
+    number: "01",
+    title: "Component engineering",
+    description:
+      "Reusable React, Next.js, and Angular components with clear states, predictable behavior, and maintainable structure.",
+    proof: "React · Next.js · Angular · TypeScript",
   },
   {
-    company: "Checklick",
-    websiteUrl: "https://www.checklick.com/",
-    reviewer: "Josh Northcott",
-    reviewerRole: "CTO",
-    averageRating: 5,
-    reviews: [
-      {
-        date: "May 7, 2025",
-        project: "Front End Coding in React.js",
-        testimonialUrl: "https://levelup.riipen.com/feedback_recipients/XzK7MKEz",
-        quote:
-          "Royian was a pleasure to work with, professional and dedicated, and I would happily work with him in the future if the possibility arises.",
-      },
-     
-    ],
+    number: "02",
+    title: "Responsive product UI",
+    description:
+      "Interfaces designed to stay clear and usable across mobile, tablet, and desktop — including dense product workflows.",
+    proof: "Layout systems · Mobile UX · Interaction design",
   },
   {
-    company: "MyKCloud Consulting Inc",
-    websiteUrl: "https://mykcloud.net/",
-    reviewer: "Kapil Vyas",
-    reviewerRole: "Cloud Consultant and Enterprise Architect",
-    averageRating: 5,
-    reviews: [
-      {
-        date: "September 8, 2024",
-        project: "Cloud Consulting Market Research Project",
-        testimonialUrl: "https://levelup.riipen.com/feedback_recipients/wzPnmAVy",
-        quote:
-          "Royian's work was very helpful for the company success. He had delivered excellent work in time.",
-      }
-    ],
+    number: "03",
+    title: "Accessibility & forms",
+    description:
+      "Keyboard-aware interfaces, accessible form patterns, usable validation, and inclusive public-facing experiences.",
+    proof: "WCAG-minded UI · Forms · Semantic HTML",
   },
   {
-    company: "Part Shops Canada Ltd.",
-    websiteUrl: "https://www.thepartshops.com",
-    reviewer: "Richard Gastmeier",
-    reviewerRole: "President",
-    averageRating: 5,
-    reviews: [
-    
-      {
-        date: "August 27, 2024",
-        project: "Website Development Project 2024 05",
-        testimonialUrl: "https://levelup.riipen.com/feedback_recipients/XzKoRbzG",
-        quote:
-          "Royian did a very complicated project for us with many changes and adjustments required during the course of it. He handled it professionally and produced an excellent result for us. Highly recommended.",
-      },
-    ],
+    number: "04",
+    title: "Data-rich interfaces",
+    description:
+      "Dashboards, tables, filters, progress views, and visualizations that make complex information easier to act on.",
+    proof: "Analytics · Tables · Recharts · State",
   },
   {
-    company: "NBA Cap Tracker",
-    websiteUrl: "https://nba-cap-tracker.vercel.app/",
-    reviewer: "Ryan Brooks",
-    reviewerRole: "President",
-    averageRating: 5,
-    reviews: [
-      {
-        date: "May 18, 2024",
-        project: "Search Engine Optimization for NBA Cap Tracker Website",
-        testimonialUrl: "https://levelup.riipen.com/feedback_recipients/qzqmm2zl",
-        quote:
-          "Royian is a very knowledgeable and thoughtful person. He came up with several updates and strategies on his own and implemented many going above and beyond the scope of this project. I highly recommend Royian for your team.",
-      },
-      
-    ],
+    number: "05",
+    title: "Performance & discoverability",
+    description:
+      "Frontend improvements focused on perceived speed, sensible rendering, content structure, technical SEO, and polish.",
+    proof: "Core UX · SEO · Next.js rendering",
   },
   {
-    company: "DesignBot",
-    websiteUrl: "",
-    reviewer: "Yann-Seing Law-Kam Cio",
-    reviewerRole: "CEO",
-    averageRating: 5,
-    reviews: [
-      {
-        date: "May 6, 2024",
-        project: "Website Development: Image Selection and Manipulation",
-        testimonialUrl: "https://levelup.riipen.com/feedback_recipients/3LWJ2nzB",
-        quote:
-          "Great to work with Royian as usual. This is the third time we work together and Royian still has the same involvement and dedication to the project. This combined with good coding and communication skills helps us progress in our front end development!",
-      },
-      {
-        date: "May 14, 2023",
-        project:
-          "Data Engineering Translate an Image Format to a Parametrized Format — Part 2",
-        testimonialUrl: "https://levelup.riipen.com/feedback_recipients/vO105ZVE",
-        quote:
-          "I had the pleasure to work again with Mr. Chowdhury. He showed great skill of leadership in the continuation of our project, and what stand out the most is the resourcefulness and implication on the project.",
-      },
-      {
-        date: "March 19, 2023",
-        project:
-          "Data Engineering Translate an Image Format to a Parametrized Format",
-        testimonialUrl: "https://levelup.riipen.com/feedback_recipients/QVdMnWOb",
-        quote:
-          "Right from the start, Mr.Chowdhury showed great motivation and professionalism. Mr. Chowdhury came to our weekly meetings prepared and informed about the project and its progression. He has excellent communication skills and involvement in the project which he demonstrated multiple times by presenting his work and suggesting solutions to the problem at hand. For these reasons, I highly recommend Mr. Chowdhury.",
-      },
-    ],
-  },
-  {
-    company: "DifferentMatters",
-    websiteUrl: "https://www.loracrestan.com/",
-    reviewer: "Lora Crestan",
-    reviewerRole: "Special Project Lead",
-    averageRating: 5,
-    reviews: [
-      {
-        date: "April 30, 2023",
-        project: "Software Development Grant Writing Canada",
-        testimonialUrl: "https://levelup.riipen.com/feedback_recipients/AVMr69OE",
-        quote:
-          "Working with Royian was a treat. He took full responsibility for leading the project, provided creative suggestions and exceeded all expectations in his delivery.",
-      },
-    ],
+    number: "06",
+    title: "API & backend integration",
+    description:
+      "Frontend systems connected cleanly to authentication, REST APIs, server actions, payments, storage, and databases.",
+    proof: "REST · Server Actions · Auth · Stripe",
   },
 ];
 
-export const CALENDLY_URL = "https://calendly.com/rmanicorporate/new-meeting";
-
-export const stats = [
-  { label: "Client feedback", value: "13 five-star reviews" },
-  { label: "Projects shipped", value: "15+" },
-  { label: "Delivery model", value: "Solo-led + agency partners" },
-];
-
-export const deliverySystems = [
-  {
-    icon: "01",
-    title: "Website & Software Solutions",
-    description:
-      "Design and build conversion-focused websites, full-stack web apps, SaaS platforms, dashboards, portals, LMS systems, and enterprise-grade product interfaces.",
-  },
-  {
-    icon: "02",
-    title: "Lead Capture Infrastructure",
-    description:
-      "Capture leads from websites, forms, calls, chats, WhatsApp, and bookings — then qualify, score, route, and log every enquiry automatically.",
-  },
-  {
-    icon: "03",
-    title: "AI Client Communication",
-    description:
-      "Deploy AI voice agents, chat assistants, email responders, WhatsApp flows, and SMS systems that handle inbound enquiries 24/7.",
-  },
-  {
-    icon: "04",
-    title: "Follow-Up & Retention Systems",
-    description:
-      "Automate lead nurture, appointment reminders, no-show recovery, reactivation campaigns, review responses, and post-booking sequences.",
-  },
-  {
-    icon: "05",
-    title: "Sales Pipeline Automation",
-    description:
-      "Route every lead into the right CRM stage, trigger stage-based emails or SMS, notify the team, and keep the pipeline moving automatically.",
-  },
-  {
-    icon: "06",
-    title: "Content, SEO & Visibility",
-    description:
-      "Build stronger digital presence with conversion-focused websites, local SEO, AI content calendars, SEO articles, video repurposing, and social publishing.",
-  },
-  {
-    icon: "07",
-    title: "Operations & Business Intelligence",
-    description:
-      "Connect CRMs, calendars, email, forms, spreadsheets, dashboards, reports, and document workflows into one automated backend system.",
-  },
-];
-
-export const processSteps = [
-  "Map the business problem and customer journey",
-  "Design the system architecture and delivery roadmap",
-  "Build fast, test quickly, and improve with feedback",
-  "Automate the repetitive work around sales and operations",
-  "Launch, measure, document, and continue improving",
-];
 export const projects = [
   {
-    title: "AgentRx",
-    description:
-      "An AI-native pharmacy application designed to help pharmacists manage prescriptions, medication records, verification workflows, and pharmacy operations.",
-    stack: ["Next.js", "TypeScript", "Prisma", "AI", "Pharmacy Tech"],
-    demo: "#",
-    code: "https://github.com/RoyianChow/sturdy-giggle",
-    featured: true,
-  },
-  {
-    title: "MCCSS Online Forms Platform",
-    description:
-      "Front-end development work for the Ministry of Children, Community and Social Services website, improving UX, accessibility, usability, and building Angular-based online forms integrated with a Spring Boot back end.",
-    stack: ["Angular", "Spring Boot", "TypeScript", "Accessibility", "UI/UX"],
-    demo: "https://www.froonline.mcss.gov.on.ca/",
-    code: "#",
-    featured: true,
-  },
-  {
+    id: "nba-cap-tracker",
+    index: "01",
     title: "NBA Cap Tracker",
-    description:
-      "A modern NBA salary cap tracking platform for exploring team payroll, player contracts, cap space, tax summaries, roster data, and financial views.",
-    stack: ["Next.js", "TypeScript", "Supabase", "Recharts", "Tailwind"],
-    demo: "https://nba-cap-tracker.vercel.app/",
-    code: "https://github.com/RoyianChow/NBA-Cap-Tracker",
-    featured: true,
+    type: "Sports analytics platform",
+    role: "Full-Stack Developer · Frontend focus",
+    date: "Apr–May 2024 · May–Jul 2026",
+    summary:
+      "A data-heavy salary cap product that turns multi-year contracts, team payroll, cap holds, options, and tax information into navigable views.",
+    contributions: [
+      "Modernized the interface in Next.js and added a complete user login experience.",
+      "Refined salary tables and financial views for clearer scanning and comparison.",
+      "Supported data-quality workflows so complex contract information is presented consistently.",
+    ],
+    stack: ["Next.js", "TypeScript", "Responsive UI", "Data tables", "Authentication"],
+    liveUrl: "https://nba-cap-tracker.vercel.app/",
+    codeUrl: "",
+    visual: "dashboard",
   },
   {
-    title: "Health Academy LMS",
-    description:
-      "A production-ready learning management system with courses, lessons, quizzes, progress tracking, Stripe checkout, admin dashboards, and secure authentication.",
-    stack: ["Next.js", "Prisma", "NeonDB", "Stripe", "Better Auth", "S3"],
-    demo: "https://healthacademy.ca/",
-    code: "https://github.com/RoyianChow/HealthAcademyLMS",
-    featured: true,
+    id: "health-academy",
+    index: "02",
+    title: "Natural Health Academy",
+    type: "Learning management system",
+    role: "Full-Stack Developer · Product UI",
+    date: "Sep–Nov 2024 · Jan–Apr 2026",
+    summary:
+      "A production learning experience for nutrition education, with connected course, lesson, quiz, enrollment, and progress workflows.",
+    contributions: [
+      "Improved information architecture, responsive UX, performance, SEO, and course delivery.",
+      "Built student dashboards, lesson and quiz interfaces, progress tracking, and admin workflows.",
+      "Connected the experience to authentication, storage, course management, and payment flows.",
+    ],
+    stack: ["Next.js", "React", "LMS UX", "Dashboards", "Stripe", "Prisma"],
+    liveUrl: "https://healthacademy.ca/",
+    codeUrl: "https://github.com/RoyianChow/HealthAcademyLMS",
+    visual: "learning",
   },
   {
-    title: "Student Success Predictor",
-    description:
-      "A machine learning project that predicts student persistence and academic performance using preprocessing pipelines, TensorFlow models, and academic data.",
-    stack: ["Python", "TensorFlow", "Flask", "scikit-learn", "Jupyter"],
-    demo: "#",
-    code: "https://github.com/RoyianChow/student-success-predictor",
-    featured: false,
+    id: "checklick",
+    index: "03",
+    title: "Checklick V5",
+    type: "SaaS product redesign",
+    role: "Frontend Developer",
+    date: "Mar–May 2025",
+    summary:
+      "Frontend contribution to a React-based product redesign, focused on scalable components and a more consistent product experience.",
+    contributions: [
+      "Supported the redesign and rebuild using modern component-based React development.",
+      "Reviewed product workflows, interface structure, and frontend requirements.",
+      "Built and refined components around usability, consistency, and clean interaction patterns.",
+    ],
+    stack: ["React", "JavaScript", "Component UI", "SaaS UX"],
+    liveUrl: "https://www.checklick.com/",
+    codeUrl: "",
+    visual: "product",
   },
   {
-    title: "Smart Retail AI",
-    description:
-      "A cloud AI project using AWS Chalice, S3, Textract, and Polly to upload images of text, extract the content, and convert the extracted text into speech.",
-    stack: ["AWS Chalice", "S3", "Textract", "Polly", "TypeScript"],
-    demo: "#",
-    code: "https://github.com/RoyianChow/comp264-project",
-    featured: false,
+    id: "mccss",
+    index: "04",
+    title: "MCCSS Online Forms",
+    type: "Accessible public service",
+    role: "Frontend Developer",
+    date: "Sep 2023–Apr 2024",
+    summary:
+      "Public-facing online forms for Ontario’s Ministry of Children, Community and Social Services, built for clarity, usability, and reliable data collection.",
+    contributions: [
+      "Improved interface design, accessibility, usability, and the overall public-facing experience.",
+      "Built interactive Angular forms for efficient, understandable data entry.",
+      "Integrated frontend behavior with Spring Boot services and application data flows.",
+    ],
+    stack: ["Angular", "TypeScript", "Accessible forms", "Spring Boot"],
+    liveUrl: "https://www.froonline.mcss.gov.on.ca/",
+    codeUrl: "",
+    visual: "forms",
   },
   {
-    title: "Shopify App",
-    description:
-      "A lightweight Shopify Mini built with React and the Shopify Minis SDK, featuring AI-powered query refinement and enhanced product discovery.",
-    stack: ["React", "TypeScript", "Shopify Minis", "AI", "GPT"],
-    demo: "#",
-    code: "https://github.com/RoyianChow/shophackathon",
-    featured: false,
+    id: "designbot",
+    index: "05",
+    title: "DesignBot Interface Tools",
+    type: "AI-supported design workflow",
+    role: "Web & Data Project Contributor",
+    date: "Jan–May 2023 · Dec 2023–Apr 2024",
+    summary:
+      "Interface tooling for an AI-supported industrial design platform, including visual selection and manipulation workflows.",
+    contributions: [
+      "Improved the usability of image selection, image manipulation, and design workflows.",
+      "Supported SVG-to-parameter workflows used in AI and machine learning use cases.",
+      "Translated technical processing requirements into clearer user-facing interactions.",
+    ],
+    stack: ["Frontend UI", "SVG", "Image workflows", "AI product"],
+    liveUrl: "",
+    codeUrl: "",
+    visual: "canvas",
   },
   {
-    title: "Canadian Policy Exploration App",
-    description:
-      "An interactive Canadian policy exploration app with a province map, category sidebar, and dynamic policy table for comparing regional information.",
-    stack: ["Next.js", "TypeScript", "React", "Tailwind"],
-    demo: "#",
-    code: "https://github.com/RoyianChow/centennial-hackathon-2025",
-    featured: false,
-  },
-];
-
-export const skills = [
-  {
-    title: "Frontend",
-    icon: Code2,
-    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui"],
-  },
-  {
-    title: "Backend",
-    icon: Server,
-    items: ["Node.js", "Server Actions", "REST APIs", "Flask", "Better Auth"],
-  },
-  {
-    title: "Database",
-    icon: Database,
-    items: ["PostgreSQL", "Prisma", "Supabase", "NeonDB", "DynamoDB"],
-  },
-  {
-    title: "Cloud",
-    icon: Cloud,
-    items: ["AWS Lambda", "S3", "Chalice", "Textract", "Tigris Storage"],
-  },
-  {
-    title: "AI / ML",
-    icon: Brain,
-    items: ["TensorFlow", "Keras", "scikit-learn", "AI Agents", "Automation"],
-  },
-  {
-    title: "Focus Areas",
-    icon: GraduationCap,
-    items: ["LMS Platforms", "Dashboards", "SaaS", "Data Products", "UX/UI"],
+    id: "part-shops",
+    index: "06",
+    title: "Part Shops Canada",
+    type: "E-commerce experience",
+    role: "Website Developer",
+    date: "Jul–Aug 2024",
+    summary:
+      "A powersports parts storefront improved for clearer product discovery, smoother commerce flows, and reusable rollout across related websites.",
+    contributions: [
+      "Updated the WordPress and WooCommerce experience with stronger UI/UX and e-commerce usability.",
+      "Improved frontend performance and the clarity of key shopping journeys.",
+      "Helped establish a reusable template structure for additional related sites.",
+    ],
+    stack: ["WordPress", "WooCommerce", "Responsive UI", "Performance"],
+    liveUrl: "https://www.thepartshops.com/",
+    codeUrl: "",
+    visual: "commerce",
   },
 ];
 
 export const experience = [
   {
-    role: "Front-End Developer",
-    company: "Ministry of Children, Community and Social Services",
-    date: "Sep 2023 — Apr 2024",
-    points: [
-      "Improved website usability and interface quality across public-facing pages.",
-      "Built interactive forms and connected frontend workflows to backend services.",
-      "Collaborated with developers and stakeholders to ship accessible, maintainable features.",
-    ],
+    role: "Full-Stack Developer",
+    company: "NBA Cap Tracker",
+    date: "Apr–May 2024 · May–Jul 2026",
+    focus: "Next.js product UI, authentication, analytics, and complex salary data presentation.",
   },
   {
     role: "Full-Stack Developer",
-    company: "Health Academy LMS",
-    date: "2025 — 2026",
-    points: [
-      "Designed and developed course, lesson, quiz, payment, and admin workflows.",
-      "Implemented secure authentication, enrollment logic, database models, and file storage.",
-      "Prepared the application for production with scalable structure and polished UI patterns.",
-    ],
+    company: "HAPPY NUTRITION / Natural Health Academy",
+    date: "Sep–Nov 2024 · Jan–Apr 2026",
+    focus: "LMS experience, responsive course delivery, student dashboards, performance, and SEO.",
+  },
+  {
+    role: "Frontend Developer",
+    company: "Checklick",
+    date: "Mar–May 2025",
+    focus: "React component development for the Checklick V5 product redesign.",
+  },
+  {
+    role: "Website Developer",
+    company: "Part Shops Canada Ltd.",
+    date: "Jul–Aug 2024",
+    focus: "WordPress and WooCommerce UI/UX, performance, and reusable site templates.",
+  },
+  {
+    role: "Frontend Developer",
+    company: "Ministry of Children, Community and Social Services",
+    date: "Sep 2023–Apr 2024",
+    focus: "Accessible Angular forms, interface improvements, and Spring Boot integration.",
+  },
+  {
+    role: "Web & Data Project Contributor",
+    company: "DesignBot",
+    date: "Jan–May 2023 · Dec 2023–Apr 2024",
+    focus: "Image selection, SVG manipulation, and AI-supported design workflow usability.",
+  },
+  {
+    role: "Webshop & Data Contributor",
+    company: "Motivators.io",
+    date: "Oct 2023–Mar 2024",
+    focus: "Webshop integration, assessment data views, and visualization workflows.",
+  },
+];
+
+export const skillGroups = [
+  {
+    title: "Frontend core",
+    items: ["HTML5", "CSS3", "JavaScript", "TypeScript", "Responsive design"],
+  },
+  {
+    title: "Frameworks & UI",
+    items: ["React", "Next.js", "Angular", "Tailwind CSS", "Component systems"],
+  },
+  {
+    title: "Product quality",
+    items: ["Accessibility", "UI/UX", "Forms", "Performance", "SEO", "Data visualization"],
+  },
+  {
+    title: "Integration fluency",
+    items: ["REST APIs", "Node.js", "Next.js API routes", "Server Actions", "Authentication"],
+  },
+  {
+    title: "Data & cloud",
+    items: ["PostgreSQL", "NeonDB", "Prisma ORM", "DynamoDB", "AWS S3", "AWS Lambda"],
+  },
+  {
+    title: "Workflow",
+    items: ["Git", "GitHub", "Figma", "Vercel", "Microsoft Office", "Google Workspace"],
+  },
+];
+
+export const education = {
+  credential: "Advanced Diploma in Artificial Intelligence",
+  school: "Centennial College",
+  location: "Toronto, ON",
+  date: "Jan 2021–Dec 2026",
+  note: "Expected completion December 2026",
+};
+
+export const reviews = [
+  {
+    company: "HAPPY NUTRITION / Natural Health Academy",
+    reviewer: "Olga Grass",
+    reviewerRole: "CNP",
+    date: "May 14, 2026",
+    project: "AI-Powered Educational Content Development and AI Agent Improvement",
+    quote:
+      "As usual, Royian is great to work with. Knowledgeable, creative and a great team leader.",
+    url: "https://levelup.riipen.com/feedback_recipients/DOpRrXPL",
+  },
+  {
+    company: "HAPPY NUTRITION / Natural Health Academy",
+    reviewer: "Olga Grass",
+    reviewerRole: "CNP",
+    date: "March 17, 2026",
+    project: "Health Academy Website Enhancement",
+    quote: "Royian is very organized, knowledgeable, and a great team leader!",
+    url: "https://levelup.riipen.com/feedback_recipients/3LWWwRRL",
+  },
+  {
+    company: "Checklick",
+    reviewer: "Josh Northcott",
+    reviewerRole: "CTO",
+    date: "May 7, 2025",
+    project: "Front End Coding in React.js",
+    quote:
+      "Royian was a pleasure to work with, professional and dedicated, and I would happily work with him in the future if the possibility arises.",
+    url: "https://levelup.riipen.com/feedback_recipients/XzK7MKEz",
+  },
+  {
+    company: "HAPPY NUTRITION / Natural Health Academy",
+    reviewer: "Olga Grass",
+    reviewerRole: "CNP",
+    date: "November 8, 2024",
+    project: "Online Learning Platform Development",
+    quote:
+      "Royian did a great work on developing an online learning platform. He was easy to talk to, took the time to understand the requirements, followed the instructions, and provided valuable feedback on how to improve the project.",
+    url: "https://levelup.riipen.com/feedback_recipients/rV0moeOl",
+  },
+  {
+    company: "MyKCloud Consulting Inc.",
+    reviewer: "Kapil Vyas",
+    reviewerRole: "Cloud Consultant and Enterprise Architect",
+    date: "September 8, 2024",
+    project: "Cloud Consulting Market Research Project",
+    quote:
+      "Royian’s work was very helpful for the company success. He had delivered excellent work in time.",
+    url: "https://levelup.riipen.com/feedback_recipients/wzPnmAVy",
+  },
+  {
+    company: "Part Shops Canada Ltd.",
+    reviewer: "Richard Gastmeier",
+    reviewerRole: "President",
+    date: "August 27, 2024",
+    project: "Website Development Project",
+    quote:
+      "Royian did a very complicated project for us with many changes and adjustments required during the course of it. He handled it professionally and produced an excellent result for us. Highly recommended.",
+    url: "https://levelup.riipen.com/feedback_recipients/XzKoRbzG",
+  },
+  {
+    company: "NBA Cap Tracker",
+    reviewer: "Ryan Brooks",
+    reviewerRole: "President",
+    date: "May 18, 2024",
+    project: "NBA Cap Tracker Website Enhancement",
+    quote:
+      "Royian is a very knowledgeable and thoughtful person. He came up with several updates and strategies on his own and implemented many going above and beyond the scope of this project. I highly recommend Royian for your team.",
+    url: "https://levelup.riipen.com/feedback_recipients/qzqmm2zl",
+  },
+  {
+    company: "DesignBot",
+    reviewer: "Yann-Seing Law-Kam Cio",
+    reviewerRole: "CEO",
+    date: "May 6, 2024",
+    project: "Website Development: Image Selection and Manipulation",
+    quote:
+      "Great to work with Royian as usual. This is the third time we work together and Royian still has the same involvement and dedication to the project. This combined with good coding and communication skills helps us progress in our front end development!",
+    url: "https://levelup.riipen.com/feedback_recipients/3LWJ2nzB",
+  },
+  {
+    company: "Motivators.io",
+    reviewer: "Chris Mulhall",
+    reviewerRole: "Founder and CEO",
+    date: "April 2, 2024",
+    project: "Data Analysis and Visualization",
+    quote:
+      "This is our 2nd project in partnership with Royian. He’s been an excellent partner and developer. Royian also took on a technical leader role where he organized the work and technical project plan for other students. He demonstrated an eagerness to learn new skills related to AI, chatbots, dashboards, access and permissions, and front and back-end integration. I’d highly recommend Royian to others.",
+    url: "https://levelup.riipen.com/feedback_recipients/pORpPBLq",
+  },
+  {
+    company: "Motivators.io",
+    reviewer: "Chris Mulhall",
+    reviewerRole: "Founder and CEO",
+    date: "December 24, 2023",
+    project: "Webshop Creation and Integration",
+    quote:
+      "Royian is an outstanding partner; demonstrated in his technical and business acumen. He was willing to challenge the status quo to ensure that the software development and UI/UX were of the highest quality. He was very responsive and collaborative throughout the project. I’d highly recommend him to other Riipen employers.",
+    url: "https://levelup.riipen.com/feedback_recipients/kVaDDWL5",
+  },
+  {
+    company: "DesignBot",
+    reviewer: "Yann-Seing Law-Kam Cio",
+    reviewerRole: "CEO",
+    date: "May 14, 2023",
+    project: "Parameterized Image Format — Part 2",
+    quote:
+      "I had the pleasure to work again with Mr. Chowdhury. He showed great skill of leadership in the continuation of our project, and what stands out the most is the resourcefulness and implication on the project.",
+    url: "https://levelup.riipen.com/feedback_recipients/vO105ZVE",
+  },
+  {
+    company: "DifferentMatters",
+    reviewer: "Lora Crestan",
+    reviewerRole: "Special Project Lead",
+    date: "April 30, 2023",
+    project: "Software Development Grant Writing Canada",
+    quote:
+      "Working with Royian was a treat. He took full responsibility for leading the project, provided creative suggestions and exceeded all expectations in his delivery.",
+    url: "https://levelup.riipen.com/feedback_recipients/AVMr69OE",
+  },
+  {
+    company: "DesignBot",
+    reviewer: "Yann-Seing Law-Kam Cio",
+    reviewerRole: "CEO",
+    date: "March 19, 2023",
+    project: "Parameterized Image Format",
+    quote:
+      "Right from the start, Mr. Chowdhury showed great motivation and professionalism. Mr. Chowdhury came to our weekly meetings prepared and informed about the project and its progression. He has excellent communication skills and involvement in the project, which he demonstrated by presenting his work and suggesting solutions to the problem at hand. For these reasons, I highly recommend Mr. Chowdhury.",
+    url: "https://levelup.riipen.com/feedback_recipients/QVdMnWOb",
   },
 ];
