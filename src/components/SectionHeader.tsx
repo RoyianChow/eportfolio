@@ -8,7 +8,7 @@ type SectionHeaderProps = {
 export function SectionHeader({ eyebrow, title, description, light = false }: SectionHeaderProps) {
   return (
     <div className="section-heading">
-      <p className={`eyebrow ${light ? "text-[var(--lime)]" : "text-[var(--accent-strong)]"}`}>
+      <p className={`eyebrow ${light ? "text-[var(--neon-pink)]" : "text-[var(--accent-strong)]"}`}>
         {eyebrow}
       </p>
       <div className="mt-5 grid items-end gap-5 lg:grid-cols-[1.25fr_0.75fr]">

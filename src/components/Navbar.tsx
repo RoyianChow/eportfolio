@@ -21,9 +21,9 @@ export function Navbar() {
   return (
     <header className="site-nav">
       <nav className="shell flex h-[72px] items-center justify-between" aria-label="Primary navigation">
-        <a href="#home" className="group flex items-center gap-3" aria-label="Royian H. Chowdhury, home">
+        <a href="#home" className="group flex items-center gap-3" aria-label="Royian Chowdhury, home">
           <span className="brand-mark" aria-hidden="true">
-            RH
+            RC
           </span>
           <span className="hidden sm:block">
             <span className="block text-sm font-extrabold tracking-[-0.02em] text-white">

@@ -77,7 +77,7 @@ export function ContactForm() {
         />
       </label>
 
-      <button type="submit" disabled={status === "loading"} className="button button--lime mt-6 w-full justify-center">
+      <button type="submit" disabled={status === "loading"} className="button button--pink mt-6 w-full justify-center">
         {status === "loading" ? (
           <>Sending <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /></>
         ) : (

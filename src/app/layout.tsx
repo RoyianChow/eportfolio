@@ -20,13 +20,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? profile.website;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Royian H. Chowdhury | Frontend Developer",
-    template: "%s | Royian H. Chowdhury",
+    default: "Royian Chowdhury | Frontend Developer",
+    template: "%s | Royian Chowdhury",
   },
   description:
     "Toronto frontend developer building accessible, responsive web applications, dashboards, learning platforms, and product interfaces with React, Next.js, and Angular.",
   keywords: [
-    "Royian H. Chowdhury",
+    "Royian Chowdhury",
     "frontend developer Toronto",
     "React developer",
     "Next.js developer",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: `${profile.name} — Frontend Developer`,
-    title: "Royian H. Chowdhury | Frontend Developer",
+    title: "Royian Chowdhury | Frontend Developer",
     description:
       "Accessible, responsive, thoughtfully engineered web experiences — with selected work and 13 verified five-star client reviews.",
     locale: "en_CA",
@@ -52,13 +52,13 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1731,
         height: 909,
-        alt: "Royian H. Chowdhury — Frontend Developer",
+        alt: "Royian Chowdhury — Frontend Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Royian H. Chowdhury | Frontend Developer",
+    title: "Royian Chowdhury | Frontend Developer",
     description:
       "Accessible, responsive, thoughtfully engineered web experiences.",
     images: ["/og.png"],

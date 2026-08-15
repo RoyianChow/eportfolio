@@ -1,12 +1,12 @@
 export const profile = {
-  name: "Royian H. Chowdhury",
+  name: "Royian Chowdhury",
   shortName: "Royian Chowdhury",
   role: "Frontend Developer",
   location: "Toronto, ON",
   email: "royian.chowdhury27@gmail.com",
   github: "https://github.com/RoyianChow",
   website: "https://royianportfolio.vercel.app/",
-  resume: "/royian-chowdhury-frontend-resume.pdf",
+  resume: "/royian-chowdhury-resume.docx",
   headline: "I build interfaces people understand — and products they enjoy using.",
   intro:
     "Frontend developer focused on accessible, responsive web applications, data-rich dashboards, learning platforms, and e-commerce experiences with React, Next.js, and Angular.",

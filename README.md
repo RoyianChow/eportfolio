@@ -1,4 +1,4 @@
-# Royian H. Chowdhury — Frontend Developer Portfolio
+# Royian Chowdhury — Frontend Developer Portfolio
 
 A frontend-focused professional portfolio built with Next.js, TypeScript, Tailwind CSS, and React. It presents selected case studies, client experience, frontend capabilities, education, and 13 verified project reviews.
 

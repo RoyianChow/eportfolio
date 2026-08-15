@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Royian H. Chowdhury | Frontend Developer",
-    short_name: "Royian H.",
+    name: "Royian Chowdhury | Frontend Developer",
+    short_name: "Royian",
     description:
       "Toronto frontend developer building accessible, responsive web applications and product interfaces.",
     start_url: "/",

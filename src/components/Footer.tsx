@@ -8,7 +8,7 @@ export function Footer() {
         <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-[1.3fr_0.7fr_0.7fr]">
           <div>
             <a href="#home" className="inline-flex items-center gap-3" aria-label="Back to top">
-              <span className="brand-mark" aria-hidden="true">RH</span>
+              <span className="brand-mark" aria-hidden="true">RC</span>
               <span className="font-extrabold tracking-[-0.03em]">{profile.name}</span>
             </a>
             <p className="mt-5 max-w-md text-sm leading-7 text-slate-400">

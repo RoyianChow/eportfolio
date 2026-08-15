@@ -60,7 +60,7 @@ export default function Home() {
               </p>
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a href="#work" className="button button--lime">
+                <a href="#work" className="button button--pink">
                   Explore selected work <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a href="#reviews" className="button button--ghost-light">
@@ -90,10 +90,10 @@ export default function Home() {
 
               <div className="code-panel" aria-label="Code showing Royian's frontend priorities">
                 <p><span className="code-line">01</span><span className="code-purple">const</span> frontend = {'{'}</p>
-                <p><span className="code-line">02</span>&nbsp;&nbsp;usability: <span className="code-lime">&quot;clear&quot;</span>,</p>
+                <p><span className="code-line">02</span>&nbsp;&nbsp;usability: <span className="code-pink">&quot;clear&quot;</span>,</p>
                 <p><span className="code-line">03</span>&nbsp;&nbsp;responsive: <span className="code-purple">true</span>,</p>
-                <p><span className="code-line">04</span>&nbsp;&nbsp;accessibility: <span className="code-lime">&quot;built in&quot;</span>,</p>
-                <p><span className="code-line">05</span>&nbsp;&nbsp;details: <span className="code-lime">&quot;intentional&quot;</span>,</p>
+                <p><span className="code-line">04</span>&nbsp;&nbsp;accessibility: <span className="code-pink">&quot;built in&quot;</span>,</p>
+                <p><span className="code-line">05</span>&nbsp;&nbsp;details: <span className="code-pink">&quot;intentional&quot;</span>,</p>
                 <p><span className="code-line">06</span>{'}'};</p>
               </div>
 
@@ -158,7 +158,7 @@ export default function Home() {
         <section className="quote-break">
           <div className="shell grid items-end gap-8 lg:grid-cols-[0.75fr_1.25fr]">
             <div>
-              <MessageSquareQuote className="h-10 w-10 text-[var(--lime)]" aria-hidden="true" />
+              <MessageSquareQuote className="h-10 w-10 text-[var(--neon-pink)]" aria-hidden="true" />
               <p className="eyebrow mt-6 text-slate-400">From a React product engagement</p>
               <p className="mt-3 text-sm text-slate-400">{checklickReview.project}</p>
             </div>
@@ -259,7 +259,7 @@ export default function Home() {
         <section id="about" className="section about-section scroll-mt-20">
           <div className="shell grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
             <div className="about-copy">
-              <p className="eyebrow text-[var(--lime)]">About Royian</p>
+              <p className="eyebrow text-[var(--neon-pink)]">About Royian</p>
               <h2 className="mt-6 text-balance text-4xl font-extrabold leading-[1.08] tracking-[-0.05em] text-white md:text-6xl">
                 Clear thinking, careful UI, dependable delivery.
               </h2>
@@ -288,7 +288,7 @@ export default function Home() {
         <section id="contact" className="contact-section scroll-mt-20">
           <div className="shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
             <div>
-              <p className="eyebrow text-[var(--lime)]">Get in touch</p>
+              <p className="eyebrow text-[var(--neon-pink)]">Get in touch</p>
               <h2 className="mt-6 text-balance text-4xl font-extrabold leading-[1.08] tracking-[-0.05em] text-white md:text-6xl">
                 Let’s build a frontend people trust.
               </h2>
@@ -304,7 +304,7 @@ export default function Home() {
                 </a>
                 <a href={profile.resume} download className="contact-direct-link">
                   <span><Download className="h-5 w-5" aria-hidden="true" /></span>
-                  <div><small>Résumé</small><strong>Download PDF</strong></div>
+                  <div><small>Résumé</small><strong>Download DOCX</strong></div>
                   <ArrowRight className="ml-auto h-5 w-5" aria-hidden="true" />
                 </a>
               </div>
