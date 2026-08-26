@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Code2 } from "lucide-react";
+import { ArrowUpRight, Check, Code2, Sparkles, Star } from "lucide-react";
 
 type Project = {
   id: string;
@@ -6,18 +6,48 @@ type Project = {
   title: string;
   type: string;
   role: string;
+  frontendScope: string;
   date: string;
   summary: string;
   contributions: string[];
+  outcome: string;
   stack: string[];
   liveUrl: string;
   codeUrl: string;
   visual: string;
+  reviewProject: string;
 };
 
-export function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
+type ReviewEvidence = {
+  quote: string;
+  reviewer: string;
+  reviewerRole: string;
+  company: string;
+  url: string;
+  rating: 5;
+};
+
+type ProjectCardProps = {
+  project: Project;
+  review?: ReviewEvidence;
+  featured?: boolean;
+  revealDelay?: number;
+};
+
+export function ProjectCard({
+  project,
+  review,
+  featured = false,
+  revealDelay = 0,
+}: ProjectCardProps) {
+  const contributionItems = featured ? project.contributions : project.contributions.slice(0, 2);
+
   return (
-    <article className={`project-card ${featured ? "project-card--featured" : ""}`}>
+    <article
+      className={`project-card ${featured ? "project-card--featured" : ""}`}
+      data-reveal
+      data-reveal-delay={revealDelay}
+    >
       <ProjectVisual type={project.visual} title={project.title} />
 
       <div className="flex h-full flex-col p-6 md:p-8">
@@ -37,10 +67,15 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
           <span>{project.date}</span>
         </div>
 
+        <div className="project-scope">
+          <span>Frontend scope</span>
+          <strong>{project.frontendScope}</strong>
+        </div>
+
         <p className="mt-5 text-[15px] leading-7 text-slate-600">{project.summary}</p>
 
         <ul className="mt-6 grid gap-3" aria-label={`${project.title} contributions`}>
-          {project.contributions.map((item) => (
+          {contributionItems.map((item) => (
             <li key={item} className="flex gap-3 text-sm leading-6 text-slate-700">
               <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
                 <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
@@ -49,6 +84,43 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
             </li>
           ))}
         </ul>
+
+        <div className="project-outcome">
+          <Sparkles className="h-4 w-4" aria-hidden="true" />
+          <div>
+            <span>Frontend outcome</span>
+            <p>{project.outcome}</p>
+          </div>
+        </div>
+
+        {review ? (
+          featured ? (
+            <figure className="project-review project-review--featured">
+              <div className="project-review-stars" aria-label={`${review.rating} out of 5 stars`}>
+                {Array.from({ length: review.rating }).map((_, index) => (
+                  <Star key={index} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                ))}
+              </div>
+              <blockquote>“{review.quote}”</blockquote>
+              <figcaption>
+                <span><strong>{review.reviewer}</strong> · {review.reviewerRole}, {review.company}</span>
+                <a href={review.url} target="_blank" rel="noopener noreferrer">
+                  Verify on Riipen <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </figcaption>
+            </figure>
+          ) : (
+            <a
+              href={review.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-review project-review--compact"
+            >
+              <span><Star className="h-4 w-4 fill-current" aria-hidden="true" /> Verified client review</span>
+              <span>View proof <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
+            </a>
+          )
+        ) : null}
 
         <div className="mt-7 flex flex-wrap gap-2">
           {project.stack.map((item) => (
@@ -81,7 +153,11 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
 
 function ProjectVisual({ type, title }: { type: string; title: string }) {
   return (
-    <div className="project-visual" data-visual={type} role="img" aria-label={`Abstract interface preview representing ${title}`}>
+    <div className="project-visual" data-visual={type} role="img" aria-label={`Representative interface preview for ${title}`}>
+      <div className="project-visual-label">
+        <span>Representative interface</span>
+        <strong>{title}</strong>
+      </div>
       <div className="project-browser">
         <div className="project-browser-bar">
           <span /><span /><span />
@@ -129,9 +205,28 @@ function LearningVisual() {
 function ProductVisual() {
   return (
     <div className="visual-product" aria-hidden="true">
-      <div className="product-nav"><b>checklick</b><i /><i /><i /></div>
-      <div className="product-board"><span /><span /><span /></div>
-      <div className="product-panel"><b /><i /><i /><span className="visual-button">Continue</span></div>
+      <aside className="product-nav">
+        <b>checklick</b>
+        <span className="active">Overview</span>
+        <span>Programs</span>
+        <span>People</span>
+        <span>Reports</span>
+      </aside>
+      <div className="product-workspace">
+        <header>
+          <div><small>Program workspace</small><strong>Certification progress</strong></div>
+          <em>React UI</em>
+        </header>
+        <div className="product-kpis">
+          <span><small>Component states</small><b>Defined</b></span>
+          <span><small>Responsive flow</small><b>Ready</b></span>
+        </div>
+        <div className="product-board">
+          <section><header><b>In progress</b><i /></header><span /><span /><span /></section>
+          <section><header><b>Ready to review</b><i /></header><span /><span /></section>
+          <section><header><b>Completed</b><i /></header><span /><span /><span /></section>
+        </div>
+      </div>
     </div>
   );
 }
@@ -139,10 +234,27 @@ function ProductVisual() {
 function FormVisual() {
   return (
     <div className="visual-form" aria-hidden="true">
-      <div className="form-steps"><b>1</b><i /><span>2</span><i /><span>3</span></div>
-      <div className="form-copy"><b /><i /></div>
-      <div className="form-fields"><label /><label /><label /></div>
-      <span className="visual-button">Continue</span>
+      <aside className="form-service">
+        <b>Ontario</b>
+        <span>Online services</span>
+        <i /><i /><i />
+      </aside>
+      <div className="form-workspace">
+        <div className="form-steps"><b>1</b><i /><span>2</span><i /><span>3</span></div>
+        <div className="form-copy"><small>Step 1 of 3</small><b>Application details</b><p>Enter the information needed to continue your application.</p></div>
+        <div className="form-fields">
+          <label><span>First name</span><i /></label>
+          <label><span>Last name</span><i /></label>
+          <label><span>Email address</span><i /></label>
+          <label><span>Reference number</span><i /></label>
+        </div>
+        <div className="form-guidance">
+          <strong>Clear, accessible completion</strong>
+          <span><i /> Required information is easy to identify</span>
+          <span><i /> Progress and validation stay visible</span>
+        </div>
+        <div className="form-actions"><span>Save and return later</span><strong>Continue</strong></div>
+      </div>
     </div>
   );
 }

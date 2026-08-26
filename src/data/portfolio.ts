@@ -7,7 +7,7 @@ export const profile = {
   github: "https://github.com/RoyianChow",
   website: "https://royianportfolio.vercel.app/",
   resume: "/royian-chowdhury-resume.docx",
-  headline: "I build interfaces people understand — and products they enjoy using.",
+  headline: "I engineer frontend experiences that feel clear, fast, and built for real use.",
   intro:
     "Frontend developer focused on accessible, responsive web applications, data-rich dashboards, learning platforms, and e-commerce experiences with React, Next.js, and Angular.",
   about:
@@ -23,14 +23,8 @@ export const navItems = [
   { label: "Contact", href: "#contact" },
 ];
 
-export const proofStats = [
-  { value: "13", label: "verified 5-star reviews" },
-  { value: "8", label: "client organizations" },
-  { value: "7", label: "frontend-focused engagements" },
-];
-
 export const clientNames = [
-  "MCCSS",
+  "Ontario MCCSS",
   "Checklick",
   "NBA Cap Tracker",
   "Natural Health Academy",
@@ -86,49 +80,12 @@ export const capabilities = [
 
 export const projects = [
   {
-    id: "nba-cap-tracker",
-    index: "01",
-    title: "NBA Cap Tracker",
-    type: "Sports analytics platform",
-    role: "Full-Stack Developer · Frontend focus",
-    date: "Apr–May 2024 · May–Jul 2026",
-    summary:
-      "A data-heavy salary cap product that turns multi-year contracts, team payroll, cap holds, options, and tax information into navigable views.",
-    contributions: [
-      "Modernized the interface in Next.js and added a complete user login experience.",
-      "Refined salary tables and financial views for clearer scanning and comparison.",
-      "Supported data-quality workflows so complex contract information is presented consistently.",
-    ],
-    stack: ["Next.js", "TypeScript", "Responsive UI", "Data tables", "Authentication"],
-    liveUrl: "https://nba-cap-tracker.vercel.app/",
-    codeUrl: "",
-    visual: "dashboard",
-  },
-  {
-    id: "health-academy",
-    index: "02",
-    title: "Natural Health Academy",
-    type: "Learning management system",
-    role: "Full-Stack Developer · Product UI",
-    date: "Sep–Nov 2024 · Jan–Apr 2026",
-    summary:
-      "A production learning experience for nutrition education, with connected course, lesson, quiz, enrollment, and progress workflows.",
-    contributions: [
-      "Improved information architecture, responsive UX, performance, SEO, and course delivery.",
-      "Built student dashboards, lesson and quiz interfaces, progress tracking, and admin workflows.",
-      "Connected the experience to authentication, storage, course management, and payment flows.",
-    ],
-    stack: ["Next.js", "React", "LMS UX", "Dashboards", "Stripe", "Prisma"],
-    liveUrl: "https://healthacademy.ca/",
-    codeUrl: "https://github.com/RoyianChow/HealthAcademyLMS",
-    visual: "learning",
-  },
-  {
     id: "checklick",
-    index: "03",
+    index: "01",
     title: "Checklick V5",
     type: "SaaS product redesign",
     role: "Frontend Developer",
+    frontendScope: "React components · Product workflows · UI consistency",
     date: "Mar–May 2025",
     summary:
       "Frontend contribution to a React-based product redesign, focused on scalable components and a more consistent product experience.",
@@ -137,17 +94,20 @@ export const projects = [
       "Reviewed product workflows, interface structure, and frontend requirements.",
       "Built and refined components around usability, consistency, and clean interaction patterns.",
     ],
+    outcome: "A more consistent React interface foundation for Checklick V5 product workflows.",
     stack: ["React", "JavaScript", "Component UI", "SaaS UX"],
     liveUrl: "https://www.checklick.com/",
     codeUrl: "",
     visual: "product",
+    reviewProject: "Front End Coding in React.js",
   },
   {
     id: "mccss",
-    index: "04",
+    index: "02",
     title: "MCCSS Online Forms",
     type: "Accessible public service",
     role: "Frontend Developer",
+    frontendScope: "Angular forms · Accessibility · Service integration",
     date: "Sep 2023–Apr 2024",
     summary:
       "Public-facing online forms for Ontario’s Ministry of Children, Community and Social Services, built for clarity, usability, and reliable data collection.",
@@ -156,10 +116,56 @@ export const projects = [
       "Built interactive Angular forms for efficient, understandable data entry.",
       "Integrated frontend behavior with Spring Boot services and application data flows.",
     ],
+    outcome: "Clearer, more accessible online data collection integrated with public-service systems.",
     stack: ["Angular", "TypeScript", "Accessible forms", "Spring Boot"],
     liveUrl: "https://www.froonline.mcss.gov.on.ca/",
     codeUrl: "",
     visual: "forms",
+    reviewProject: "",
+  },
+  {
+    id: "nba-cap-tracker",
+    index: "03",
+    title: "NBA Cap Tracker",
+    type: "Sports analytics platform",
+    role: "Full-Stack Developer",
+    frontendScope: "Next.js UI · Responsive tables · Authentication",
+    date: "Apr–May 2024 · May–Jul 2026",
+    summary:
+      "A data-heavy salary cap product that turns multi-year contracts, team payroll, cap holds, options, and tax information into navigable views.",
+    contributions: [
+      "Modernized the interface in Next.js and added a complete user login experience.",
+      "Refined salary tables and financial views for clearer scanning and comparison.",
+      "Supported data-quality workflows so complex contract information is presented consistently.",
+    ],
+    outcome: "A clearer way to scan, compare, and navigate complex salary-cap information.",
+    stack: ["Next.js", "TypeScript", "Responsive UI", "Data tables", "Authentication"],
+    liveUrl: "https://nba-cap-tracker.vercel.app/",
+    codeUrl: "",
+    visual: "dashboard",
+    reviewProject: "NBA Cap Tracker Website Enhancement",
+  },
+  {
+    id: "health-academy",
+    index: "04",
+    title: "Natural Health Academy",
+    type: "Learning management system",
+    role: "Full-Stack Developer",
+    frontendScope: "Learning journeys · Dashboards · Responsive course UI",
+    date: "Sep–Nov 2024 · Jan–Apr 2026",
+    summary:
+      "A production learning experience for nutrition education, with connected course, lesson, quiz, enrollment, and progress workflows.",
+    contributions: [
+      "Improved information architecture, responsive UX, performance, SEO, and course delivery.",
+      "Built student dashboards, lesson and quiz interfaces, progress tracking, and admin workflows.",
+      "Connected the experience to authentication, storage, course management, and payment flows.",
+    ],
+    outcome: "A connected learning journey spanning enrollment, coursework, progress, and administration.",
+    stack: ["Next.js", "React", "LMS UX", "Dashboards", "Stripe", "Prisma"],
+    liveUrl: "https://healthacademy.ca/",
+    codeUrl: "https://github.com/RoyianChow/HealthAcademyLMS",
+    visual: "learning",
+    reviewProject: "Online Learning Platform Development",
   },
   {
     id: "designbot",
@@ -167,6 +173,7 @@ export const projects = [
     title: "DesignBot Interface Tools",
     type: "AI-supported design workflow",
     role: "Web & Data Project Contributor",
+    frontendScope: "Image tools · SVG workflows · Interaction design",
     date: "Jan–May 2023 · Dec 2023–Apr 2024",
     summary:
       "Interface tooling for an AI-supported industrial design platform, including visual selection and manipulation workflows.",
@@ -175,10 +182,12 @@ export const projects = [
       "Supported SVG-to-parameter workflows used in AI and machine learning use cases.",
       "Translated technical processing requirements into clearer user-facing interactions.",
     ],
+    outcome: "More usable image-selection and manipulation tools for an experimental AI-assisted workflow.",
     stack: ["Frontend UI", "SVG", "Image workflows", "AI product"],
     liveUrl: "",
     codeUrl: "",
     visual: "canvas",
+    reviewProject: "Website Development: Image Selection and Manipulation",
   },
   {
     id: "part-shops",
@@ -186,6 +195,7 @@ export const projects = [
     title: "Part Shops Canada",
     type: "E-commerce experience",
     role: "Website Developer",
+    frontendScope: "Storefront UX · Responsive commerce · Reusable templates",
     date: "Jul–Aug 2024",
     summary:
       "A powersports parts storefront improved for clearer product discovery, smoother commerce flows, and reusable rollout across related websites.",
@@ -194,10 +204,12 @@ export const projects = [
       "Improved frontend performance and the clarity of key shopping journeys.",
       "Helped establish a reusable template structure for additional related sites.",
     ],
+    outcome: "A more usable storefront and a reusable foundation for related commerce websites.",
     stack: ["WordPress", "WooCommerce", "Responsive UI", "Performance"],
     liveUrl: "https://www.thepartshops.com/",
     codeUrl: "",
     visual: "commerce",
+    reviewProject: "Website Development Project",
   },
 ];
 
@@ -281,7 +293,7 @@ export const education = {
   note: "Expected completion December 2026",
 };
 
-export const reviews = [
+const reviewData = [
   {
     company: "HAPPY NUTRITION / Natural Health Academy",
     reviewer: "Olga Grass",
@@ -411,4 +423,28 @@ export const reviews = [
       "Right from the start, Mr. Chowdhury showed great motivation and professionalism. Mr. Chowdhury came to our weekly meetings prepared and informed about the project and its progression. He has excellent communication skills and involvement in the project, which he demonstrated by presenting his work and suggesting solutions to the problem at hand. For these reasons, I highly recommend Mr. Chowdhury.",
     url: "https://levelup.riipen.com/feedback_recipients/QVdMnWOb",
   },
+];
+
+export const reviews = reviewData.map((review) => ({
+  ...review,
+  rating: 5 as const,
+}));
+
+const organizationCounts = reviews.reduce<Record<string, number>>((counts, review) => {
+  counts[review.company] = (counts[review.company] ?? 0) + 1;
+  return counts;
+}, {});
+
+export const reviewSummary = {
+  total: reviews.length,
+  organizations: Object.keys(organizationCounts).length,
+  repeatClients: Object.values(organizationCounts).filter((count) => count > 1).length,
+  averageRating:
+    reviews.reduce((total, review) => total + review.rating, 0) / reviews.length,
+};
+
+export const proofStats = [
+  { value: String(reviewSummary.total), label: "verified project reviews" },
+  { value: String(reviewSummary.organizations), label: "reviewing organizations" },
+  { value: String(reviewSummary.repeatClients), label: "repeat-client relationships" },
 ];

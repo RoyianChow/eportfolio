@@ -7,7 +7,7 @@ type SectionHeaderProps = {
 
 export function SectionHeader({ eyebrow, title, description, light = false }: SectionHeaderProps) {
   return (
-    <div className="section-heading">
+    <div className="section-heading" data-reveal>
       <p className={`eyebrow ${light ? "text-[var(--neon-pink)]" : "text-[var(--accent-strong)]"}`}>
         {eyebrow}
       </p>
