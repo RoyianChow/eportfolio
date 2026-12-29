@@ -1,0 +1,161 @@
+[
+  {
+    "id": "mccss",
+    "index": "01",
+    "title": "MCCSS Online Forms",
+    "type": "Ontario Public Service",
+    "role": "Front-End Developer · Co-op",
+    "frontendScope": "Angular forms · Accessibility · Service integration",
+    "date": "Sep 2023–Apr 2024",
+    "summary": "I spent eight months at Ontario’s Ministry of Children, Community and Social Services (MCCSS) working on how people enter information online and how that information reaches ministry systems.",
+    "contributions": [
+      "Improved the accessibility and usability of public-facing forms.",
+      "Built interactive forms in Angular to guide people through data entry.",
+      "Connected the forms to Spring Boot services so the application could process the information people entered."
+    ],
+    "outcome": "People could enter information through a clearer, more accessible interface connected to the ministry’s existing services.",
+    "stack": [
+      "Angular",
+      "TypeScript",
+      "Accessible forms",
+      "Spring Boot"
+    ],
+    "liveUrl": "https://www.froonline.mcss.gov.on.ca/",
+    "codeUrl": "",
+    "visual": "forms",
+    "reviewProject": ""
+  },
+  {
+    "id": "checklick",
+    "index": "02",
+    "title": "Checklick V5",
+    "type": "SaaS product redesign",
+    "role": "Frontend Developer",
+    "frontendScope": "React components · Product workflows · UI consistency",
+    "date": "Mar–May 2025",
+    "summary": "Frontend contribution to a React-based product redesign, focused on scalable components and a more consistent product experience.",
+    "contributions": [
+      "Supported the redesign and rebuild using modern component-based React development.",
+      "Reviewed product workflows, interface structure, and frontend requirements.",
+      "Built and refined components around usability, consistency, and clean interaction patterns."
+    ],
+    "outcome": "A more consistent React interface foundation for Checklick V5 product workflows.",
+    "stack": [
+      "React",
+      "JavaScript",
+      "Component UI",
+      "SaaS UX"
+    ],
+    "liveUrl": "https://www.checklick.com/",
+    "codeUrl": "",
+    "visual": "product",
+    "reviewProject": "Front End Coding in React.js"
+  },
+  {
+    "id": "nba-cap-tracker",
+    "index": "03",
+    "title": "NBA Cap Tracker",
+    "type": "Sports analytics platform",
+    "role": "Full-Stack Developer",
+    "frontendScope": "Next.js UI · Responsive tables · Authentication",
+    "date": "Apr–May 2024 · May–Jul 2026",
+    "summary": "A data-heavy salary cap product that turns multi-year contracts, team payroll, cap holds, options, and tax information into navigable views.",
+    "contributions": [
+      "Modernized the interface in Next.js and added a complete user login experience.",
+      "Refined salary tables and financial views for clearer scanning and comparison.",
+      "Supported data-quality workflows so complex contract information is presented consistently."
+    ],
+    "outcome": "A clearer way to scan, compare, and navigate complex salary-cap information.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Responsive UI",
+      "Data tables",
+      "Authentication"
+    ],
+    "liveUrl": "https://nba-cap-tracker.vercel.app/",
+    "codeUrl": "",
+    "visual": "dashboard",
+    "reviewProject": "NBA Cap Tracker Website Enhancement"
+  },
+  {
+    "id": "health-academy",
+    "index": "04",
+    "title": "Natural Health Academy",
+    "type": "Learning management system",
+    "role": "Full-Stack Developer",
+    "frontendScope": "Learning journeys · Dashboards · Responsive course UI",
+    "date": "Sep–Nov 2024 · Jan–Apr 2026",
+    "summary": "A production learning experience for nutrition education, with connected course, lesson, quiz, enrollment, and progress workflows.",
+    "contributions": [
+      "Improved information architecture, responsive UX, performance, SEO, and course delivery.",
+      "Built student dashboards, lesson and quiz interfaces, progress tracking, and admin workflows.",
+      "Connected the experience to authentication, storage, course management, and payment flows."
+    ],
+    "outcome": "A connected learning journey spanning enrollment, coursework, progress, and administration.",
+    "stack": [
+      "Next.js",
+      "React",
+      "LMS UX",
+      "Dashboards",
+      "Stripe",
+      "Prisma"
+    ],
+    "liveUrl": "https://healthacademy.ca/",
+    "codeUrl": "https://github.com/RoyianChow/HealthAcademyLMS",
+    "visual": "learning",
+    "reviewProject": "Online Learning Platform Development"
+  },
+  {
+    "id": "designbot",
+    "index": "05",
+    "title": "DesignBot Interface Tools",
+    "type": "AI-supported design workflow",
+    "role": "Web & Data Project Contributor",
+    "frontendScope": "Image tools · SVG workflows · Interaction design",
+    "date": "Jan–May 2023 · Dec 2023–Apr 2024",
+    "summary": "Interface tooling for an AI-supported industrial design platform, including visual selection and manipulation workflows.",
+    "contributions": [
+      "Improved the usability of image selection, image manipulation, and design workflows.",
+      "Supported SVG-to-parameter workflows used in AI and machine learning use cases.",
+      "Translated technical processing requirements into clearer user-facing interactions."
+    ],
+    "outcome": "More usable image-selection and manipulation tools for an experimental AI-assisted workflow.",
+    "stack": [
+      "Frontend UI",
+      "SVG",
+      "Image workflows",
+      "AI product"
+    ],
+    "liveUrl": "",
+    "codeUrl": "",
+    "visual": "canvas",
+    "reviewProject": "Website Development: Image Selection and Manipulation"
+  },
+  {
+    "id": "part-shops",
+    "index": "06",
+    "title": "Part Shops Canada",
+    "type": "E-commerce experience",
+    "role": "Website Developer",
+    "frontendScope": "Storefront UX · Responsive commerce · Reusable templates",
+    "date": "Jul–Aug 2024",
+    "summary": "A powersports parts storefront improved for clearer product discovery, smoother commerce flows, and reusable rollout across related websites.",
+    "contributions": [
+      "Updated the WordPress and WooCommerce experience with stronger UI/UX and e-commerce usability.",
+      "Improved frontend performance and the clarity of key shopping journeys.",
+      "Helped establish a reusable template structure for additional related sites."
+    ],
+    "outcome": "A more usable storefront and a reusable foundation for related commerce websites.",
+    "stack": [
+      "WordPress",
+      "WooCommerce",
+      "Responsive UI",
+      "Performance"
+    ],
+    "liveUrl": "https://www.thepartshops.com/",
+    "codeUrl": "",
+    "visual": "commerce",
+    "reviewProject": "Website Development Project"
+  }
+]

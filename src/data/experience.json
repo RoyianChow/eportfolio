@@ -1,0 +1,44 @@
+[
+  {
+    "role": "Full-Stack Developer",
+    "company": "NBA Cap Tracker",
+    "date": "Apr–May 2024 · May–Jul 2026",
+    "focus": "Next.js product UI, authentication, analytics, and complex salary data presentation."
+  },
+  {
+    "role": "Full-Stack Developer",
+    "company": "HAPPY NUTRITION / Natural Health Academy",
+    "date": "Sep–Nov 2024 · Jan–Apr 2026",
+    "focus": "LMS experience, responsive course delivery, student dashboards, performance, and SEO."
+  },
+  {
+    "role": "Frontend Developer",
+    "company": "Checklick",
+    "date": "Mar–May 2025",
+    "focus": "React component development for the Checklick V5 product redesign."
+  },
+  {
+    "role": "Website Developer",
+    "company": "Part Shops Canada Ltd.",
+    "date": "Jul–Aug 2024",
+    "focus": "WordPress and WooCommerce UI/UX, performance, and reusable site templates."
+  },
+  {
+    "role": "Front-End Developer · Co-op",
+    "company": "Ministry of Children, Community and Social Services",
+    "date": "Sep 2023–Apr 2024",
+    "focus": "Eight-month co-op building accessible Angular forms and connecting them to Spring Boot services."
+  },
+  {
+    "role": "Web & Data Project Contributor",
+    "company": "DesignBot",
+    "date": "Jan–May 2023 · Dec 2023–Apr 2024",
+    "focus": "Image selection, SVG manipulation, and AI-supported design workflow usability."
+  },
+  {
+    "role": "Webshop & Data Contributor",
+    "company": "Motivators.io",
+    "date": "Oct 2023–Mar 2024",
+    "focus": "Webshop integration, assessment data views, and visualization workflows."
+  }
+]
