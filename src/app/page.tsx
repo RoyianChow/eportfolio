@@ -84,8 +84,8 @@ export default function Home() {
               </p>
 
               <div className="hero-actions" data-reveal data-reveal-delay="120">
-                <a href="#work" className="button button--pink">
-                  Explore selected work <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                <a href="#mccss" className="button button--pink">
+                  View my MCCSS work <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a href="#reviews" className="button button--ghost-light">
                   Read client reviews <MessageSquareQuote className="h-4 w-4" aria-hidden="true" />

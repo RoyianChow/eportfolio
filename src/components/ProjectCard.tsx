@@ -44,7 +44,8 @@ export function ProjectCard({
 
   return (
     <article
-      className={`project-card ${featured ? "project-card--featured" : ""}`}
+      id={project.id}
+      className={`scroll-mt-24 project-card ${featured ? "project-card--featured" : ""}`}
       data-reveal
       data-reveal-delay={revealDelay}
     >

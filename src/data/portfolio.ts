@@ -9,7 +9,7 @@ export const profile = {
   resume: "/royian-chowdhury-resume.docx",
   headline: "I engineer frontend experiences that feel clear, fast, and built for real use.",
   intro:
-    "Frontend developer focused on accessible, responsive web applications, data-rich dashboards, learning platforms, and e-commerce experiences with React, Next.js, and Angular.",
+    "I build accessible forms, dashboards and learning platforms with Angular, React and Next.js. During an eight-month co-op with the Ontario Public Service, I built online forms for the Ministry of Children, Community and Social Services.",
   about:
     "I turn complex product requirements into clear, maintainable interfaces. My frontend work spans public-service forms, SaaS products, learning platforms, analytics dashboards, and e-commerce — always with close attention to usability, accessibility, responsive behavior, and the details that make a product feel finished.",
 };
@@ -80,8 +80,30 @@ export const capabilities = [
 
 export const projects = [
   {
-    id: "checklick",
+    id: "mccss",
     index: "01",
+    title: "MCCSS Online Forms",
+    type: "Ontario Public Service",
+    role: "Front-End Developer · Co-op",
+    frontendScope: "Angular forms · Accessibility · Service integration",
+    date: "Sep 2023–Apr 2024",
+    summary:
+      "I spent eight months at Ontario’s Ministry of Children, Community and Social Services (MCCSS) working on how people enter information online and how that information reaches ministry systems.",
+    contributions: [
+      "Improved the accessibility and usability of public-facing forms.",
+      "Built interactive forms in Angular to guide people through data entry.",
+      "Connected the forms to Spring Boot services so the application could process the information people entered.",
+    ],
+    outcome: "People could enter information through a clearer, more accessible interface connected to the ministry’s existing services.",
+    stack: ["Angular", "TypeScript", "Accessible forms", "Spring Boot"],
+    liveUrl: "https://www.froonline.mcss.gov.on.ca/",
+    codeUrl: "",
+    visual: "forms",
+    reviewProject: "",
+  },
+  {
+    id: "checklick",
+    index: "02",
     title: "Checklick V5",
     type: "SaaS product redesign",
     role: "Frontend Developer",
@@ -100,28 +122,6 @@ export const projects = [
     codeUrl: "",
     visual: "product",
     reviewProject: "Front End Coding in React.js",
-  },
-  {
-    id: "mccss",
-    index: "02",
-    title: "MCCSS Online Forms",
-    type: "Accessible public service",
-    role: "Frontend Developer",
-    frontendScope: "Angular forms · Accessibility · Service integration",
-    date: "Sep 2023–Apr 2024",
-    summary:
-      "Public-facing online forms for Ontario’s Ministry of Children, Community and Social Services, built for clarity, usability, and reliable data collection.",
-    contributions: [
-      "Improved interface design, accessibility, usability, and the overall public-facing experience.",
-      "Built interactive Angular forms for efficient, understandable data entry.",
-      "Integrated frontend behavior with Spring Boot services and application data flows.",
-    ],
-    outcome: "Clearer, more accessible online data collection integrated with public-service systems.",
-    stack: ["Angular", "TypeScript", "Accessible forms", "Spring Boot"],
-    liveUrl: "https://www.froonline.mcss.gov.on.ca/",
-    codeUrl: "",
-    visual: "forms",
-    reviewProject: "",
   },
   {
     id: "nba-cap-tracker",
@@ -239,10 +239,10 @@ export const experience = [
     focus: "WordPress and WooCommerce UI/UX, performance, and reusable site templates.",
   },
   {
-    role: "Frontend Developer",
+    role: "Front-End Developer · Co-op",
     company: "Ministry of Children, Community and Social Services",
     date: "Sep 2023–Apr 2024",
-    focus: "Accessible Angular forms, interface improvements, and Spring Boot integration.",
+    focus: "Eight-month co-op building accessible Angular forms and connecting them to Spring Boot services.",
   },
   {
     role: "Web & Data Project Contributor",
